@@ -1,5 +1,5 @@
 import type { User } from '@/api/types'
-import { HeartIcon, ThumbIcon } from '@/features/feed/icons'
+import { ThumbIcon } from '@/features/feed/icons'
 
 /**
  * Post reaction summary — the template's overlapping liker-avatar stack + a primary "N"
@@ -54,7 +54,7 @@ export function ReactionStack({
 }
 
 /**
- * Comment reaction badge — the floating thumb+heart pill with a count, anchored to the
+ * Comment reaction badge — the floating like pill with a count, anchored to the
  * bottom-right of the comment bubble (feed.html `_total_reactions`).
  */
 export function CommentReactionBadge({ count, onClick }: { count: number; onClick: () => void }) {
@@ -66,10 +66,7 @@ export function CommentReactionBadge({ count, onClick }: { count: number; onClic
       aria-label="See who liked this comment"
       className="absolute -bottom-3 right-2 flex items-center gap-1 rounded-full bg-surface px-2.5 py-1 shadow-pop focus-visible:outline-2 focus-visible:outline-primary"
     >
-      <span className="flex items-center">
-        <ThumbIcon className="size-4 text-primary" />
-        <HeartIcon className="-ml-1 size-4 text-red-500" />
-      </span>
+      <ThumbIcon className="size-4 text-primary" />
       <span className="text-xs font-medium text-ink">{count}</span>
     </button>
   )
