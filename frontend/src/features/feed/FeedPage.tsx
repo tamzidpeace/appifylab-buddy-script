@@ -1,12 +1,12 @@
-import { Spinner } from '../../components/Spinner'
-import { ThemeToggle } from '../../components/ThemeToggle'
-import { useInView } from '../../lib/useInView'
-import { Composer } from './Composer'
-import { MobileNav, Navbar } from './Navbar'
-import { PostCard } from './PostCard'
-import { ExploreCard, EventsCard, SuggestedPeople, YouMightLike, YourFriends } from './Sidebars'
-import { Stories } from './Stories'
-import { useFeed } from './hooks'
+import { Spinner } from '@/components/Spinner'
+import { ThemeToggle } from '@/components/ThemeToggle'
+import { useInView } from '@/lib/useInView'
+import { Composer } from '@/features/feed/Composer'
+import { MobileNav, Navbar } from '@/features/feed/Navbar'
+import { PostCard } from '@/features/feed/PostCard'
+import { ExploreCard, EventsCard, SuggestedPeople, YouMightLike, YourFriends } from '@/features/feed/Sidebars'
+import { Stories } from '@/features/feed/Stories'
+import { useFeed } from '@/features/feed/hooks'
 
 function FeedList() {
   const { data, isPending, isError, hasNextPage, fetchNextPage, isFetchingNextPage } = useFeed()

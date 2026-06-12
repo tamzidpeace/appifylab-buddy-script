@@ -2,9 +2,9 @@ import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom'
-import { AuthProvider } from './lib/auth'
-import { RequireAuth, RequireGuest } from './routes/guards'
-import './index.css'
+import { AuthProvider } from '@/lib/auth'
+import { RequireAuth, RequireGuest } from '@/routes/guards'
+import '@/index.css'
 
 // Route-level code splitting: auth screens don't pay for the feed bundle and vice versa.
 const LoginPage = lazy(() => import('./features/auth/LoginPage'))

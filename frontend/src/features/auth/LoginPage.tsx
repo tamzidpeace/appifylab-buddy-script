@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { isApiError } from '../../api/client'
-import { Spinner } from '../../components/Spinner'
-import { useAuth } from '../../lib/auth'
-import { AuthLayout } from './AuthLayout'
-import { TextField } from './fields'
-import { LoginSchema } from './schemas'
+import { isApiError } from '@/api/client'
+import { Spinner } from '@/components/Spinner'
+import { useAuth } from '@/lib/auth'
+import { AuthLayout } from '@/features/auth/AuthLayout'
+import { TextField } from '@/features/auth/fields'
+import { LoginSchema } from '@/features/auth/schemas'
 
 type Errors = Partial<Record<'email' | 'password', string>>
 

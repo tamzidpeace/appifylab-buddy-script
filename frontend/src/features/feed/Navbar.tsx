@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
-import { Avatar } from '../../components/Avatar'
-import { Dropdown } from '../../components/Dropdown'
-import { MoonGlyph, SunGlyph, useTheme } from '../../components/ThemeToggle'
-import { useAuth, useAuthedUser } from '../../lib/auth'
+import { Avatar } from '@/components/Avatar'
+import { Dropdown } from '@/components/Dropdown'
+import { MoonGlyph, SunGlyph, useTheme } from '@/components/ThemeToggle'
+import { useAuth, useAuthedUser } from '@/lib/auth'
 import {
   Badge,
   BellIcon,
@@ -18,7 +18,7 @@ import {
   MenuIcon,
   SearchIcon,
   UsersIcon,
-} from './icons'
+} from '@/features/feed/icons'
 
 function useLogout() {
   const { logout } = useAuth()

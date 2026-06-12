@@ -1,5 +1,5 @@
-import type { ApiClient } from './client'
-import { mockApi } from './mockApi'
+import type { ApiClient } from '@/api/client'
+import { mockApi } from '@/api/mockApi'
 
 /**
  * THE integration swap point (PLAN.md M3): replace mockApi with the Axios client.

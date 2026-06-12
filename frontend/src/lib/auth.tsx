@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { api } from '../api/api'
-import { isApiError } from '../api/client'
-import type { AuthUser, LoginPayload, RegisterPayload } from '../api/types'
+import { api } from '@/api/api'
+import { isApiError } from '@/api/client'
+import type { AuthUser, LoginPayload, RegisterPayload } from '@/api/types'
 
 /** Discriminated union — the route guard narrows on `status`, no nullable-user checks. */
 export type AuthState =

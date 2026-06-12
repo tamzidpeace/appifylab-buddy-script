@@ -1,4 +1,4 @@
-import { ApiError, type ApiClient } from './client'
+import { ApiError, type ApiClient } from '@/api/client'
 import type {
   AuthUser,
   Comment,
@@ -10,7 +10,7 @@ import type {
   RegisterPayload,
   User,
   Visibility,
-} from './types'
+} from '@/api/types'
 
 /**
  * In-memory mock of the frozen contract. Seeded fresh on every page load (the session user id

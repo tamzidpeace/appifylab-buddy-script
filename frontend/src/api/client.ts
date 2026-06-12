@@ -8,7 +8,7 @@ import type {
   Post,
   RegisterPayload,
   User,
-} from './types'
+} from '@/api/types'
 
 /**
  * The single seam between UI and data source. mockApi (M1) and the Axios client (M3)

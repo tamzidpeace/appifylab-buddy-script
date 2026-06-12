@@ -9,7 +9,7 @@ import {
   SavePostIcon,
   SearchIcon,
   SettingsIcon,
-} from './icons'
+} from '@/features/feed/icons'
 
 /**
  * Left/right sidebars, rebuilt 1:1 from the template (feed.html lines 655-825 and
@@ -89,7 +89,7 @@ export function SuggestedPeople() {
         {SUGGESTED.map((p) => (
           <div key={p.name} className="flex items-center justify-between gap-2 py-2.5">
             <div className="flex min-w-0 items-center gap-3">
-              <img src={p.img} alt="" className="size-12 shrink-0 rounded-full object-cover" />
+              <img src={p.img} alt="" loading="lazy" decoding="async" className="size-12 shrink-0 rounded-full object-cover" />
               <div className="min-w-0">
                 <h4 className="truncate text-[15px] font-medium text-ink-strong">{p.name}</h4>
                 <p className="truncate text-xs text-ink-muted">{p.role}</p>
@@ -111,7 +111,7 @@ export function SuggestedPeople() {
 function EventCard() {
   return (
     <div className="mt-4 overflow-hidden rounded-card border border-line-soft">
-      <img src="/assets/images/feed_event1.png" alt="" className="h-32 w-full object-cover" />
+      <img src="/assets/images/feed_event1.png" alt="" loading="lazy" decoding="async" className="h-32 w-full object-cover" />
       <div className="p-4">
         <div className="flex items-center gap-3">
           <div className="text-center leading-tight">
@@ -148,7 +148,7 @@ export function YouMightLike() {
   return (
     <SideCard title="You Might Like" action="See All" divider>
       <div className="mt-4 flex items-center gap-3">
-        <img src="/assets/images/Avatar.png" alt="" className="size-12 shrink-0 rounded-full object-cover" />
+        <img src="/assets/images/Avatar.png" alt="" loading="lazy" decoding="async" className="size-12 shrink-0 rounded-full object-cover" />
         <div className="min-w-0">
           <h4 className="truncate text-[15px] font-medium text-ink-strong">Radovan SkillArena</h4>
           <p className="truncate text-xs text-ink-muted">Founder &amp; CEO at Trophy</p>
@@ -197,7 +197,7 @@ export function YourFriends() {
         {FRIENDS.map((f, i) => (
           <div key={i} className="flex items-center justify-between gap-2 py-2.5">
             <div className="flex min-w-0 items-center gap-3">
-              <img src={f.img} alt="" className="size-11 shrink-0 rounded-full object-cover" />
+              <img src={f.img} alt="" loading="lazy" decoding="async" className="size-11 shrink-0 rounded-full object-cover" />
               <div className="min-w-0">
                 <h4 className="truncate text-[15px] font-medium text-ink-strong">{f.name}</h4>
                 <p className="truncate text-xs text-ink-muted">{f.role}</p>

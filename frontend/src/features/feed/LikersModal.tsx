@@ -1,7 +1,7 @@
-import { Avatar } from '../../components/Avatar'
-import { Modal } from '../../components/Modal'
-import { Spinner } from '../../components/Spinner'
-import { useLikers } from './hooks'
+import { Avatar } from '@/components/Avatar'
+import { Modal } from '@/components/Modal'
+import { Spinner } from '@/components/Spinner'
+import { useLikers } from '@/features/feed/hooks'
 
 export interface LikersTarget {
   kind: 'post' | 'comment'

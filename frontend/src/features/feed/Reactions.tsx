@@ -1,5 +1,5 @@
-import type { User } from '../../api/types'
-import { HeartIcon, ThumbIcon } from './icons'
+import type { User } from '@/api/types'
+import { HeartIcon, ThumbIcon } from '@/features/feed/icons'
 
 /**
  * Post reaction summary — the template's overlapping liker-avatar stack + a primary "N"
@@ -32,7 +32,7 @@ export function ReactionStack({
               className={`size-8 overflow-hidden rounded-full border border-surface bg-canvas ${i > 0 ? '-ml-4' : ''}`}
             >
               {u.avatar ? (
-                <img src={u.avatar} alt="" className="h-full w-full object-cover" />
+                <img src={u.avatar} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
               ) : (
                 <span className="flex h-full w-full items-center justify-center bg-primary/15 text-[10px] font-medium text-primary">
                   {(u.first_name[0] ?? '').toUpperCase()}

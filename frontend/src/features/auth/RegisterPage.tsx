@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { isApiError } from '../../api/client'
-import { Spinner } from '../../components/Spinner'
-import { useAuth } from '../../lib/auth'
-import { AuthLayout } from './AuthLayout'
-import { TextField } from './fields'
-import { RegisterSchema } from './schemas'
+import { isApiError } from '@/api/client'
+import { Spinner } from '@/components/Spinner'
+import { useAuth } from '@/lib/auth'
+import { AuthLayout } from '@/features/auth/AuthLayout'
+import { TextField } from '@/features/auth/fields'
+import { RegisterSchema } from '@/features/auth/schemas'
 
 const FIELDS = ['first_name', 'last_name', 'email', 'password', 'password_confirmation'] as const
 type Field = (typeof FIELDS)[number]

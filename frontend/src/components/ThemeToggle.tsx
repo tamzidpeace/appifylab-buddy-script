@@ -1,21 +1,38 @@
-import { useState } from 'react'
+import { useSyncExternalStore } from 'react'
+
+/**
+ * Theme lives OUTSIDE React (the `.dark` class on <html> + localStorage), so it's modelled
+ * as an external store. Every consumer (desktop pill, mobile menu switch) subscribes to the
+ * same source of truth — no per-component useState copies that can drift out of sync.
+ */
+const listeners = new Set<() => void>()
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+function getSnapshot(): boolean {
+  return document.documentElement.classList.contains('dark')
+}
+
+function toggleTheme() {
+  const root = document.documentElement
+  const next = !root.classList.contains('dark')
+  // Enable the cross-fade only for the switch, then drop it so hover/interactions stay snappy.
+  root.classList.add('theme-transition')
+  root.classList.toggle('dark', next)
+  localStorage.setItem('theme', next ? 'dark' : 'light')
+  window.setTimeout(() => root.classList.remove('theme-transition'), 350)
+  listeners.forEach((l) => l())
+}
 
 /** Shared theme state: flips `.dark` on <html> with a brief cross-fade, persists choice. */
 export function useTheme() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
-
-  function toggle() {
-    const next = !dark
-    const root = document.documentElement
-    // Enable the cross-fade only for the switch, then drop it so hover/interactions stay snappy.
-    root.classList.add('theme-transition')
-    setDark(next)
-    root.classList.toggle('dark', next)
-    localStorage.setItem('theme', next ? 'dark' : 'light')
-    window.setTimeout(() => root.classList.remove('theme-transition'), 350)
-  }
-
-  return { dark, toggle }
+  const dark = useSyncExternalStore(subscribe, getSnapshot)
+  return { dark, toggle: toggleTheme }
 }
 
 export function SunGlyph({ className }: { className?: string }) {

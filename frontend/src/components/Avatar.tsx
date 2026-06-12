@@ -1,4 +1,4 @@
-import type { User } from '../api/types'
+import type { User } from '@/api/types'
 
 const SIZES = {
   sm: 'size-8 text-xs',
@@ -14,6 +14,8 @@ export function Avatar({ user, size = 'md' }: { user: User; size?: keyof typeof 
       <img
         src={user.avatar}
         alt={`${user.first_name} ${user.last_name}`}
+        loading="lazy"
+        decoding="async"
         className={`${cls} shrink-0 rounded-full object-cover`}
       />
     )

@@ -5,8 +5,8 @@ import {
   type InfiniteData,
   type QueryClient,
 } from '@tanstack/react-query'
-import { api } from '../../api/api'
-import type { Comment, CreatePostPayload, LikeResult, Page, Post, User } from '../../api/types'
+import { api } from '@/api/api'
+import type { Comment, CreatePostPayload, LikeResult, Page, Post, User } from '@/api/types'
 
 type FeedData = InfiniteData<Page<Post>, string | null>
 type CommentsData = InfiniteData<Page<Comment>, string | null>

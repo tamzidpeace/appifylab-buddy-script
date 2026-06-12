@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { isApiError } from '../../api/client'
-import type { Visibility } from '../../api/types'
-import { Avatar } from '../../components/Avatar'
-import { Dropdown } from '../../components/Dropdown'
-import { FieldError } from '../../components/FieldError'
-import { Spinner } from '../../components/Spinner'
-import { useAuthedUser } from '../../lib/auth'
-import { useCreatePost } from './hooks'
+import { isApiError } from '@/api/client'
+import type { Visibility } from '@/api/types'
+import { Avatar } from '@/components/Avatar'
+import { Dropdown } from '@/components/Dropdown'
+import { FieldError } from '@/components/FieldError'
+import { Spinner } from '@/components/Spinner'
+import { useAuthedUser } from '@/lib/auth'
+import { useCreatePost } from '@/features/feed/hooks'
 import {
   ArticleIcon,
   CalendarIcon,
@@ -17,7 +17,7 @@ import {
   PhotoIcon,
   PlaneIcon,
   VideoIcon,
-} from './icons'
+} from '@/features/feed/icons'
 
 /**
  * Template composer ("_feed_inner_text_area"): borderless "Write something …" row with a

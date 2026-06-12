@@ -1,14 +1,14 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import type { FormEvent } from 'react'
-import type { Comment } from '../../api/types'
-import { Avatar } from '../../components/Avatar'
-import { Spinner } from '../../components/Spinner'
-import { useAuthedUser } from '../../lib/auth'
-import { timeAgo } from '../../lib/time'
-import { useComments, useCreateComment, useToggleCommentLike } from './hooks'
-import { ImageIcon, MicIcon } from './icons'
-import { CommentReactionBadge } from './Reactions'
-import type { LikersTarget } from './LikersModal'
+import type { Comment } from '@/api/types'
+import { Avatar } from '@/components/Avatar'
+import { Spinner } from '@/components/Spinner'
+import { useAuthedUser } from '@/lib/auth'
+import { timeAgo } from '@/lib/time'
+import { useComments, useCreateComment, useToggleCommentLike } from '@/features/feed/hooks'
+import { ImageIcon, MicIcon } from '@/features/feed/icons'
+import { CommentReactionBadge } from '@/features/feed/Reactions'
+import type { LikersTarget } from '@/features/feed/LikersModal'
 
 function CommentBox({
   postId,
@@ -72,7 +72,11 @@ function CommentBox({
   )
 }
 
-function CommentItem({
+/**
+ * Memoized: patchCommentTree keeps untouched nodes' identity, so liking one comment
+ * re-renders only that node — not every comment in the tree (PLAN.md §8).
+ */
+const CommentItem = memo(function CommentItemInner({
   postId,
   comment,
   isReply,
@@ -162,7 +166,7 @@ function CommentItem({
       </div>
     </div>
   )
-}
+})
 
 export function CommentSection({
   postId,
