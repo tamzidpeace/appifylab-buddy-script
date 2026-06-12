@@ -45,7 +45,6 @@ function CommentBox({
   return (
     <form onSubmit={submit} className="flex items-center gap-2">
       <Avatar user={user} size="sm" />
-      {/* Template comment box: rounded inset field, mic + image glyphs; Enter to post. */}
       <div className="flex w-full min-w-0 items-center gap-3 rounded-full bg-inset px-4">
         <input
           value={body}
@@ -95,7 +94,6 @@ const CommentItem = memo(function CommentItemInner({
       <div className="flex gap-2">
         <Avatar user={comment.author} size="sm" />
         <div className="min-w-0 flex-1">
-          {/* Bubble + floating reaction badge (template `_total_reactions`) */}
           <div className="relative inline-block max-w-full rounded-xl bg-inset px-3.5 py-2.5">
             <h4 className="text-[13px] font-semibold text-ink-strong">
               {comment.author.first_name} {comment.author.last_name}
@@ -107,7 +105,6 @@ const CommentItem = memo(function CommentItemInner({
             />
           </div>
 
-          {/* Actions — template "Like. Reply. Share .21m" */}
           <div
             className={`flex items-center gap-3 px-1 text-xs text-ink-faint ${
               comment.like_count > 0 ? 'mt-4' : 'mt-1.5'
@@ -148,7 +145,6 @@ const CommentItem = memo(function CommentItemInner({
             </div>
           ) : null}
 
-          {/* One level of replies, oldest-first, in full (PLAN.md §6) */}
           {comment.replies.length > 0 ? (
             <div className="mt-3 space-y-3">
               {comment.replies.map((reply) => (

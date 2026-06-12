@@ -65,7 +65,6 @@ function FeedList() {
         ))}
       </ul>
 
-      {/* IntersectionObserver sentinel — no scroll listeners (PLAN.md §8) */}
       <div ref={sentinelRef} aria-hidden />
       {isFetchingNextPage ? (
         <div className="flex justify-center py-4">
@@ -100,7 +99,6 @@ export default function FeedPage() {
             </div>
           </aside>
 
-          {/* min-w-0: stop wide content (post images) from blowing the auto grid track past the viewport */}
           <section className="min-w-0 lg:col-span-6">
             <Stories />
             <Composer />

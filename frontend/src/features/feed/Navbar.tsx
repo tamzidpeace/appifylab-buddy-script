@@ -61,7 +61,6 @@ function DropdownRow({
       </button>
     )
   }
-  // Decorative rows — the spec covers feed features only; these mirror the template.
   return <span className="flex w-full items-center gap-3 px-4 py-2.5">{inner}</span>
 }
 
@@ -77,12 +76,10 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-30 bg-surface shadow-card">
       <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center gap-4 px-4 lg:h-20">
-        {/* Logo */}
         <a href="/feed" className="shrink-0" aria-label="Buddy Script home">
           <img src="/assets/images/logo.svg" alt="Buddy Script" className="h-8" />
         </a>
 
-        {/* Search (decorative) — pill on desktop; icon-only on mobile per the given design */}
         <form
           role="search"
           className="relative mx-auto hidden w-full min-w-0 max-w-[580px] lg:block"
@@ -104,9 +101,7 @@ export function Navbar() {
           <SearchIcon className="size-5" />
         </button>
 
-        {/* Icon nav (decorative besides Home; template-exact glyphs + badges) */}
         <nav aria-label="Primary" className="hidden h-full items-center lg:flex">
-          {/* Home — active, full-width template underline (#00ACFF) */}
           <span className="relative flex h-full items-center px-4 text-primary">
             <HomeIcon />
             <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#00ACFF]" aria-hidden />
@@ -128,7 +123,6 @@ export function Navbar() {
           </span>
         </nav>
 
-        {/* Profile + dropdown */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <Avatar user={user} size="sm" />
           <Dropdown
@@ -207,7 +201,6 @@ export function MobileNav() {
               <span className="text-xs text-primary">View Profile</span>
             </div>
           </div>
-          {/* Theme switch — the template moves its "Switching Btn" into the mobile menu */}
           <button
             type="button"
             onClick={toggle}

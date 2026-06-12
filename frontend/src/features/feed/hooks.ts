@@ -15,11 +15,6 @@ export const feedKey = ['feed'] as const
 export const commentsKey = (postId: number) => ['comments', postId] as const
 export const likersKey = (kind: 'post' | 'comment', id: number) => ['likers', kind, id] as const
 
-// ---------------------------------------------------------------------------
-// Cache surgery helpers — patch in place, never invalidate whole lists for a
-// one-field change (PLAN.md §8). Untouched rows keep identity so memo holds.
-// ---------------------------------------------------------------------------
-
 function patchPost(data: FeedData | undefined, postId: number, patch: (p: Post) => Post): FeedData | undefined {
   if (!data) return data
   return {
@@ -61,10 +56,6 @@ function invalidateLikers(qc: QueryClient, kind: 'post' | 'comment', id: number)
   void qc.invalidateQueries({ queryKey: likersKey(kind, id) })
 }
 
-// ---------------------------------------------------------------------------
-// Queries
-// ---------------------------------------------------------------------------
-
 export function useFeed() {
   return useInfiniteQuery({
     queryKey: feedKey,
@@ -95,10 +86,6 @@ export function useLikers(kind: 'post' | 'comment', id: number) {
     getNextPageParam: (last) => last.next_cursor,
   })
 }
-
-// ---------------------------------------------------------------------------
-// Mutations
-// ---------------------------------------------------------------------------
 
 export function useCreatePost() {
   const qc = useQueryClient()
@@ -159,7 +146,6 @@ export function useTogglePostLike(postId: number) {
       if (ctx?.previous) qc.setQueryData(feedKey, ctx.previous)
     },
     onSuccess: (result: LikeResult) => {
-      // reconcile with server truth
       qc.setQueryData<FeedData>(feedKey, (old) =>
         patchPost(old, postId, applyLikePatch(result.liked, result.like_count)),
       )
@@ -204,12 +190,10 @@ export function useCreateComment(postId: number) {
       qc.setQueryData<CommentsData>(commentsKey(postId), (old) => {
         if (!old) return old
         if (comment.parent_id === null) {
-          // top-level: newest-first → prepend
           const [first, ...rest] = old.pages
           if (!first) return old
           return { ...old, pages: [{ ...first, data: [comment, ...first.data] }, ...rest] }
         }
-        // reply: oldest-first under its parent → append
         return patchCommentTree(old, comment.parent_id, (parent) => ({
           ...parent,
           replies: [...parent.replies, comment],

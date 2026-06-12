@@ -58,7 +58,6 @@ export function ExploreCard() {
         {EXPLORE.map(({ label, icon: Icon, isNew }) => (
           <li key={label} className="flex items-center justify-between py-2.5">
             <span className="flex cursor-pointer items-center gap-4 text-[15px] text-ink">
-              {/* Fixed-width box centres the template glyphs (varying viewBoxes) so labels align */}
               <span className="flex w-6 shrink-0 justify-center text-icon">
                 <Icon />
               </span>

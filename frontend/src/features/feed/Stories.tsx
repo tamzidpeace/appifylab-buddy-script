@@ -12,7 +12,6 @@ const PEOPLE = [
 export function Stories() {
   return (
     <>
-      {/* Desktop cards */}
       <div className="relative mb-4 hidden grid-cols-4 gap-3 md:grid">
         <div className="relative h-[190px] overflow-hidden rounded-card">
           <img src="/assets/images/card_ppl1.png" alt="" className="h-full w-full object-cover" />
@@ -45,7 +44,6 @@ export function Stories() {
         </button>
       </div>
 
-      {/* Mobile circles — template `_card_story_img`: 60px, 3px border (blue active / #C5C5C5) */}
       <div className="mb-4 flex gap-4 overflow-x-auto pb-1 md:hidden">
         <div className="flex w-[66px] shrink-0 flex-col items-center gap-1.5">
           <span className="relative size-[66px] overflow-hidden rounded-full">

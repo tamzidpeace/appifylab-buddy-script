@@ -27,7 +27,6 @@ function PostCardInner({ post }: { post: Post }) {
 
   return (
     <article className="cv-auto mb-4 rounded-card bg-surface pb-4 pt-6 shadow-card">
-      {/* Header — template meta format: "5 minute ago . Public" */}
       <div className="flex items-start justify-between px-6">
         <div className="flex gap-3">
           <Avatar user={post.author} />
@@ -44,7 +43,6 @@ function PostCardInner({ post }: { post: Post }) {
           </div>
         </div>
 
-        {/* Template's post dropdown — only the author gets Delete Post (PLAN.md §8) */}
         {isAuthor ? (
           <Dropdown
             buttonLabel="Post options"
@@ -76,7 +74,6 @@ function PostCardInner({ post }: { post: Post }) {
         ) : null}
       </div>
 
-      {/* Body */}
       {post.body ? (
         <p className="mt-3 whitespace-pre-wrap break-words px-6 text-[15px] text-ink">{post.body}</p>
       ) : null}
@@ -91,7 +88,6 @@ function PostCardInner({ post }: { post: Post }) {
         </div>
       ) : null}
 
-      {/* Stats row — liker stack opens the likers modal ("who liked"); comment/share counts right */}
       <div className="mb-3 mt-3 flex items-center justify-between px-6 text-sm text-ink-faint">
         <ReactionStack
           count={post.like_count}
@@ -109,12 +105,10 @@ function PostCardInner({ post }: { post: Post }) {
               {post.comment_count === 1 ? '' : 's'}
             </button>
           ) : null}
-          {/* Share — decorative count placeholder (sharing is outside the spec) */}
           <span>Share</span>
         </div>
       </div>
 
-      {/* Action row — template "_feed_inner_timeline_reaction": #FBFCFD strip, active #e4f1fd */}
       <div className="mx-6 flex gap-1 rounded-card bg-[#FBFCFD] p-2 dark:bg-inset">
         <button
           type="button"
@@ -136,14 +130,12 @@ function PostCardInner({ post }: { post: Post }) {
           <CommentIcon />
           Comment
         </button>
-        {/* Share — template row item; decorative (sharing is outside the spec) */}
         <span className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-card py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-[#e4f1fd] dark:hover:bg-[#123150]">
           <ShareIcon />
           Share
         </span>
       </div>
 
-      {/* Comments load lazily, only when expanded (PLAN.md §8) */}
       {commentsOpen ? <CommentSection postId={post.id} onShowLikers={setLikersTarget} /> : null}
 
       {likersTarget ? <LikersModal target={likersTarget} onClose={() => setLikersTarget(null)} /> : null}

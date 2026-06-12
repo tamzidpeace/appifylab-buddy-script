@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { isApiError } from '@/api/client'
 import { Spinner } from '@/components/Spinner'
 import { useAuth } from '@/lib/auth'
-import { AuthLayout } from '@/features/auth/AuthLayout'
+import { AuthCardHeader, AuthLayout, GoogleButton, OrDivider } from '@/features/auth/AuthLayout'
 import { TextField } from '@/features/auth/fields'
 import { RegisterSchema } from '@/features/auth/schemas'
 
@@ -27,6 +27,7 @@ export default function RegisterPage() {
     password_confirmation: '',
   })
   const [errors, setErrors] = useState<Errors>({})
+  const [agreed, setAgreed] = useState(true)
   const [submitting, setSubmitting] = useState(false)
 
   const set = (field: Field) => (e: { target: { value: string } }) =>
@@ -66,13 +67,11 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout illustration="/assets/images/registration.png">
-      <div>
-        <img src="/assets/images/logo.svg" alt="Buddy Script" className="mb-7 h-9" />
-        <p className="mb-2 text-sm text-ink-muted">Get Started Now</p>
-        <h1 className="mb-10 text-2xl font-semibold text-ink-strong">Registration</h1>
+      <AuthCardHeader subtitle="Get Started Now" title="Registration" />
+      <GoogleButton label="Register with google" />
+      <OrDivider />
 
-        <form onSubmit={onSubmit} noValidate>
-          {/* First/last name: required by the brief, absent from the template — added in its field style */}
+      <form onSubmit={onSubmit} noValidate>
           <div className="grid gap-x-4 sm:grid-cols-2">
             <TextField
               label="First name"
@@ -114,26 +113,35 @@ export default function RegisterPage() {
             error={errors.password_confirmation}
           />
 
+          <label className="mt-1 flex items-center gap-2 text-sm text-ink">
+            <input
+              type="checkbox"
+              checked={agreed}
+              onChange={(e) => setAgreed(e.target.checked)}
+              className="size-4 accent-primary"
+            />
+            I agree to terms &amp; conditions
+          </label>
+
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !agreed}
             className="mt-8 flex h-12 w-full items-center justify-center gap-2 rounded-card bg-primary text-base font-medium text-white transition hover:shadow-pop focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
           >
             {submitting ? <Spinner className="size-4 border-white/40 border-t-white" /> : null}
             Create Account
           </button>
-        </form>
+      </form>
 
-        <p className="mt-10 text-center text-sm text-ink-muted">
-          Already have an account?{' '}
-          <Link
-            to="/login"
-            className="font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            Login
-          </Link>
-        </p>
-      </div>
+      <p className="mt-8 text-center text-sm text-ink-muted">
+        Already have an account?{' '}
+        <Link
+          to="/login"
+          className="font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          Login
+        </Link>
+      </p>
     </AuthLayout>
   )
 }

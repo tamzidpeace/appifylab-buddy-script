@@ -63,10 +63,6 @@ const sleep = () => new Promise((r) => setTimeout(r, LATENCY_MS))
 const id = () => ++db.nextId
 const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000).toISOString()
 
-// ---------------------------------------------------------------------------
-// Seed: personas straight from the template pages
-// ---------------------------------------------------------------------------
-
 function seed(): void {
   const mk = (
     first: string,
@@ -115,7 +111,6 @@ function seed(): void {
     })
   }
 
-  // Likes + comments on the freshest posts so counts/likers are visible immediately
   const recent = [...db.posts].sort((a, b) => b.id - a.id).slice(0, 8)
   for (const post of recent) {
     for (const u of authors.filter((u) => u.id !== post.user_id).slice(0, (post.id % 4) + 1)) {
@@ -155,10 +150,6 @@ function seed(): void {
 }
 
 seed()
-
-// ---------------------------------------------------------------------------
-// Internals
-// ---------------------------------------------------------------------------
 
 function sessionUser(): DbUser {
   const raw = localStorage.getItem(SESSION_KEY)
@@ -216,7 +207,7 @@ function toComment(c: DbComment, me: number): Comment {
   if (!author) throw new ApiError(500, 'Mock data integrity error')
   const replies = db.comments
     .filter((r) => r.parent_id === c.id)
-    .sort((a, b) => a.id - b.id) // replies oldest-first, in full (PLAN.md §6)
+    .sort((a, b) => a.id - b.id)
     .map((r) => toComment(r, me))
   return {
     id: c.id,
@@ -244,10 +235,6 @@ function paginate<T extends { id: number }>(rows: T[], cursor: string | null | u
 function validate(condition: boolean, field: string, message: string): void {
   if (!condition) throw new ApiError(422, message, { [field]: [message] })
 }
-
-// ---------------------------------------------------------------------------
-// The client
-// ---------------------------------------------------------------------------
 
 export const mockApi: ApiClient = {
   async register(payload: RegisterPayload) {
@@ -293,7 +280,6 @@ export const mockApi: ApiClient = {
   async feed(cursor) {
     await sleep()
     const me = sessionUser()
-    // Mirrors the backend: public posts + my own private posts, newest first
     const visible = db.posts.filter((p) => p.visibility === 'public' || p.user_id === me.id)
     const page = paginate(visible, cursor)
     return { data: page.raw.map((p) => toPost(p, me.id)), next_cursor: page.next_cursor }
@@ -362,7 +348,7 @@ export const mockApi: ApiClient = {
     await sleep()
     const me = sessionUser()
     const topLevel = db.comments.filter((c) => c.post_id === postId && c.parent_id === null)
-    const page = paginate(topLevel, cursor) // top-level newest-first; replies nested in full
+    const page = paginate(topLevel, cursor)
     return { data: page.raw.map((c) => toComment(c, me.id)), next_cursor: page.next_cursor }
   },
 
@@ -377,7 +363,6 @@ export const mockApi: ApiClient = {
     if (parentId != null) {
       const parent = db.comments.find((c) => c.id === parentId && c.post_id === postId)
       if (!parent) throw new ApiError(404, 'Comment not found.')
-      // 1 level of replies only — replying to a reply is rejected, same as the backend will
       validate(parent.parent_id === null, 'parent_id', 'You can only reply to top-level comments.')
     }
     const comment: DbComment = {

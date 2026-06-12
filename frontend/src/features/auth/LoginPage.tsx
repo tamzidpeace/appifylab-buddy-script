@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { isApiError } from '@/api/client'
 import { Spinner } from '@/components/Spinner'
 import { useAuth } from '@/lib/auth'
-import { AuthLayout } from '@/features/auth/AuthLayout'
+import { AuthCardHeader, AuthLayout, GoogleButton, OrDivider } from '@/features/auth/AuthLayout'
 import { TextField } from '@/features/auth/fields'
 import { LoginSchema } from '@/features/auth/schemas'
 
@@ -48,49 +48,57 @@ export default function LoginPage() {
 
   return (
     <AuthLayout illustration="/assets/images/login.png">
-      <div>
-        <img src="/assets/images/logo.svg" alt="Buddy Script" className="mb-7 h-9" />
-        <p className="mb-2 text-sm text-ink-muted">Welcome back</p>
-        <h1 className="mb-10 text-2xl font-semibold text-ink-strong">Login to your account</h1>
+      <AuthCardHeader subtitle="Welcome back" title="Login to your account" />
+      <GoogleButton label="Or sign-in with google" />
+      <OrDivider />
 
-        <form onSubmit={onSubmit} noValidate>
-          <TextField
-            label="Email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            error={errors.email}
-          />
-          <TextField
-            label="Password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            error={errors.password}
-          />
+      <form onSubmit={onSubmit} noValidate>
+        <TextField
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          error={errors.email}
+        />
+        <TextField
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          error={errors.password}
+        />
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="mt-8 flex h-12 w-full items-center justify-center gap-2 rounded-card bg-primary text-base font-medium text-white transition hover:shadow-pop focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
-          >
-            {submitting ? <Spinner className="size-4 border-white/40 border-t-white" /> : null}
-            Login now
-          </button>
-        </form>
+        <div className="mt-1 flex items-center justify-between">
+          <label className="flex items-center gap-2 text-sm text-ink">
+            <input type="checkbox" defaultChecked className="size-4 accent-primary" />
+            Remember me
+          </label>
+          <span className="cursor-pointer text-sm font-medium text-primary hover:underline">
+            Forgot password?
+          </span>
+        </div>
 
-        <p className="mt-10 text-center text-sm text-ink-muted">
-          Don&apos;t have an account?{' '}
-          <Link
-            to="/register"
-            className="font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            Create New Account
-          </Link>
-        </p>
-      </div>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="mt-10 flex h-12 w-full items-center justify-center gap-2 rounded-card bg-primary text-base font-medium text-white transition hover:shadow-pop focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+        >
+          {submitting ? <Spinner className="size-4 border-white/40 border-t-white" /> : null}
+          Login now
+        </button>
+      </form>
+
+      <p className="mt-8 text-center text-sm text-ink-muted">
+        Don&apos;t have an account?{' '}
+        <Link
+          to="/register"
+          className="font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          Create New Account
+        </Link>
+      </p>
     </AuthLayout>
   )
 }

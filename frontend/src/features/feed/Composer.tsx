@@ -34,7 +34,6 @@ export function Composer() {
   const [error, setError] = useState<string | undefined>()
   const fileRef = useRef<HTMLInputElement | null>(null)
 
-  // Object URL for the preview; revoked on change/unmount (PLAN.md §8 — no base64 FileReader)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   useEffect(() => {
     if (!image) {
@@ -74,8 +73,6 @@ export function Composer() {
       className="mb-4 rounded-card bg-surface p-6 shadow-card"
       aria-label="Create a post"
     >
-      {/* "Write something …" row — transparent textarea + audience selector (replaces the
-          template's decorative pencil with the required public/private control). */}
       <div className="flex items-start gap-3">
         <Avatar user={user} />
         <textarea
@@ -150,10 +147,8 @@ export function Composer() {
 
       <FieldError message={error} />
 
-      {/* Inset toolbar — template "_feed_inner_timeline_reaction" strip */}
       <div className="mt-4 flex items-center justify-between gap-2 rounded-card bg-inset px-3 py-2.5">
         <div className="flex items-center gap-1 sm:gap-2">
-          {/* The template has no file input — hidden input behind its Photo button (PLAN.md §8) */}
           <label className="flex cursor-pointer items-center gap-2 rounded-card px-2.5 py-2 text-sm text-ink-muted transition-colors hover:bg-line-soft focus-within:outline-2 focus-within:outline-primary sm:px-3">
             <input
               ref={fileRef}
@@ -165,7 +160,6 @@ export function Composer() {
             <PhotoIcon className="text-icon" />
             <span className="hidden sm:inline">Photo</span>
           </label>
-          {/* Video/Event/Article — decorative, the spec covers feed features only */}
           <span className="flex items-center gap-2 px-2.5 py-2 text-sm text-ink-muted sm:px-3">
             <VideoIcon className="text-icon" />
             <span className="hidden sm:inline">Video</span>

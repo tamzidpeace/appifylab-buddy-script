@@ -1,5 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import type { ReactNode } from 'react'
+import { create } from 'zustand'
 import { api } from '@/api/api'
 import { isApiError } from '@/api/client'
 import type { AuthUser, LoginPayload, RegisterPayload } from '@/api/types'
@@ -10,66 +9,72 @@ export type AuthState =
   | { status: 'guest' }
   | { status: 'authed'; user: AuthUser }
 
-interface AuthContextValue {
-  state: AuthState
+interface AuthStore {
+  status: 'loading' | 'guest' | 'authed'
+  user: AuthUser | null
+  bootstrap: () => Promise<void>
   login: (payload: LoginPayload) => Promise<void>
   register: (payload: RegisterPayload) => Promise<void>
   logout: () => Promise<void>
 }
 
-const AuthContext = createContext<AuthContextValue | null>(null)
-
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<AuthState>({ status: 'loading' })
-
-  useEffect(() => {
-    let cancelled = false
-    api
-      .currentUser()
-      .then((user) => {
-        if (!cancelled) setState({ status: 'authed', user })
-      })
-      .catch((e: unknown) => {
-        if (!cancelled) setState({ status: 'guest' })
-        if (!isApiError(e) || e.status !== 401) console.error(e)
-      })
-    return () => {
-      cancelled = true
+/**
+ * Client/global auth state in Zustand (server state stays in TanStack Query). The store lives
+ * outside React, so its actions are stable references and `set()` is always safe — no provider,
+ * no "setState after unmount" guard. `bootstrap()` runs once from main.tsx on app load.
+ */
+export const useAuthStore = create<AuthStore>((set) => ({
+  status: 'loading',
+  user: null,
+  bootstrap: async () => {
+    try {
+      const user = await api.currentUser()
+      set({ status: 'authed', user })
+    } catch (e: unknown) {
+      set({ status: 'guest', user: null })
+      if (!isApiError(e) || e.status !== 401) console.error(e)
     }
-  }, [])
-
-  const login = useCallback(async (payload: LoginPayload) => {
+  },
+  login: async (payload) => {
     const user = await api.login(payload)
-    setState({ status: 'authed', user })
-  }, [])
-
-  const register = useCallback(async (payload: RegisterPayload) => {
+    set({ status: 'authed', user })
+  },
+  register: async (payload) => {
     const user = await api.register(payload)
-    setState({ status: 'authed', user })
-  }, [])
-
-  const logout = useCallback(async () => {
+    set({ status: 'authed', user })
+  },
+  logout: async () => {
     await api.logout()
-    setState({ status: 'guest' })
-  }, [])
+    set({ status: 'guest', user: null })
+  },
+}))
 
-  const value = useMemo(
-    () => ({ state, login, register, logout }),
-    [state, login, register, logout],
-  )
+/**
+ * Compatible facade over the store: returns the discriminated `state` plus the actions, so
+ * existing consumers (guards, pages, Navbar) don't change. Actions are stable references;
+ * only `status` and `user` are subscribed.
+ */
+export function useAuth(): {
+  state: AuthState
+  login: (payload: LoginPayload) => Promise<void>
+  register: (payload: RegisterPayload) => Promise<void>
+  logout: () => Promise<void>
+} {
+  const status = useAuthStore((s) => s.status)
+  const user = useAuthStore((s) => s.user)
+  const login = useAuthStore((s) => s.login)
+  const register = useAuthStore((s) => s.register)
+  const logout = useAuthStore((s) => s.logout)
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
+  const state: AuthState =
+    status === 'authed' && user ? { status: 'authed', user } : { status: status === 'authed' ? 'guest' : status }
 
-export function useAuth(): AuthContextValue {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>')
-  return ctx
+  return { state, login, register, logout }
 }
 
 /** For screens that are only reachable when authed (inside the route guard). */
 export function useAuthedUser(): AuthUser {
-  const { state } = useAuth()
-  if (state.status !== 'authed') throw new Error('useAuthedUser outside an authed route')
-  return state.user
+  const user = useAuthStore((s) => s.user)
+  if (!user) throw new Error('useAuthedUser outside an authed route')
+  return user
 }

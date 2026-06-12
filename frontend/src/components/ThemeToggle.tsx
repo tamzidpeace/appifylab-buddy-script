@@ -1,38 +1,33 @@
-import { useSyncExternalStore } from 'react'
+import { create } from 'zustand'
 
 /**
- * Theme lives OUTSIDE React (the `.dark` class on <html> + localStorage), so it's modelled
- * as an external store. Every consumer (desktop pill, mobile menu switch) subscribes to the
- * same source of truth — no per-component useState copies that can drift out of sync.
+ * Theme state in Zustand. The `.dark` class on <html> + the `theme` localStorage key remain
+ * the rendered source of truth (the pre-paint script in index.html reads them to avoid a flash);
+ * the store mirrors that boolean so every consumer (desktop pill, mobile menu switch) shares it.
  */
-const listeners = new Set<() => void>()
-
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  return () => {
-    listeners.delete(listener)
-  }
+interface ThemeStore {
+  dark: boolean
+  toggle: () => void
 }
 
-function getSnapshot(): boolean {
-  return document.documentElement.classList.contains('dark')
-}
+export const useThemeStore = create<ThemeStore>((set, get) => ({
+  dark: document.documentElement.classList.contains('dark'),
+  toggle: () => {
+    const next = !get().dark
+    const root = document.documentElement
+    root.classList.add('theme-transition')
+    root.classList.toggle('dark', next)
+    localStorage.setItem('theme', next ? 'dark' : 'light')
+    window.setTimeout(() => root.classList.remove('theme-transition'), 350)
+    set({ dark: next })
+  },
+}))
 
-function toggleTheme() {
-  const root = document.documentElement
-  const next = !root.classList.contains('dark')
-  // Enable the cross-fade only for the switch, then drop it so hover/interactions stay snappy.
-  root.classList.add('theme-transition')
-  root.classList.toggle('dark', next)
-  localStorage.setItem('theme', next ? 'dark' : 'light')
-  window.setTimeout(() => root.classList.remove('theme-transition'), 350)
-  listeners.forEach((l) => l())
-}
-
-/** Shared theme state: flips `.dark` on <html> with a brief cross-fade, persists choice. */
+/** Convenience facade so consumers keep using `const { dark, toggle } = useTheme()`. */
 export function useTheme() {
-  const dark = useSyncExternalStore(subscribe, getSnapshot)
-  return { dark, toggle: toggleTheme }
+  const dark = useThemeStore((s) => s.dark)
+  const toggle = useThemeStore((s) => s.toggle)
+  return { dark, toggle }
 }
 
 export function SunGlyph({ className }: { className?: string }) {
@@ -78,16 +73,12 @@ export function ThemeToggle() {
     >
       {dark ? (
         <>
-          {/* Sun (template ic2) — top */}
           <SunGlyph className="text-white" />
-          {/* Blue knob — bottom */}
           <span className="size-[18px] rounded-full bg-primary" aria-hidden />
         </>
       ) : (
         <>
-          {/* White knob — top */}
           <span className="size-[18px] rounded-full bg-white" aria-hidden />
-          {/* Moon (template ic1) — bottom */}
           <MoonGlyph className="text-white" />
         </>
       )}
