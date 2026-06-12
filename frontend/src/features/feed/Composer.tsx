@@ -3,11 +3,21 @@ import type { FormEvent } from 'react'
 import { isApiError } from '../../api/client'
 import type { Visibility } from '../../api/types'
 import { Avatar } from '../../components/Avatar'
+import { Dropdown } from '../../components/Dropdown'
 import { FieldError } from '../../components/FieldError'
 import { Spinner } from '../../components/Spinner'
 import { useAuthedUser } from '../../lib/auth'
 import { useCreatePost } from './hooks'
-import { ArticleIcon, CalendarIcon, PencilIcon, PhotoIcon, PlaneIcon, VideoIcon } from './icons'
+import {
+  ArticleIcon,
+  CalendarIcon,
+  ChevronDownIcon,
+  GlobeIcon,
+  LockIcon,
+  PhotoIcon,
+  PlaneIcon,
+  VideoIcon,
+} from './icons'
 
 /**
  * Template composer ("_feed_inner_text_area"): borderless "Write something …" row with a
@@ -64,7 +74,8 @@ export function Composer() {
       className="mb-4 rounded-card bg-surface p-6 shadow-card"
       aria-label="Create a post"
     >
-      {/* "Write something …" row — transparent textarea on the card, template-style */}
+      {/* "Write something …" row — transparent textarea + audience selector (replaces the
+          template's decorative pencil with the required public/private control). */}
       <div className="flex items-start gap-3">
         <Avatar user={user} />
         <textarea
@@ -72,9 +83,50 @@ export function Composer() {
           onChange={(e) => setBody(e.target.value)}
           placeholder="Write something ..."
           rows={2}
-          className="min-h-14 w-full resize-none bg-transparent pt-2 text-[15px] text-ink outline-none placeholder:text-ink-faint"
+          className="min-h-14 w-full min-w-0 resize-none bg-transparent pt-2 text-[15px] text-ink outline-none placeholder:text-ink-faint"
         />
-        <PencilIcon className="mt-2.5 shrink-0 text-icon" />
+        <div className="mt-1 shrink-0">
+          <Dropdown
+            buttonLabel="Post visibility"
+            panelClassName="w-52"
+            triggerClassName="flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink-muted hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+            button={
+              <span className="flex items-center gap-1.5">
+                {visibility === 'private' ? <LockIcon className="size-3.5" /> : <GlobeIcon className="size-3.5" />}
+                <span className="capitalize">{visibility}</span>
+                <ChevronDownIcon className="text-current" />
+              </span>
+            }
+          >
+            <div role="radiogroup" aria-label="Post visibility">
+              {(
+                [
+                  { value: 'public', Icon: GlobeIcon, label: 'Public', hint: 'Anyone can see this post' },
+                  { value: 'private', Icon: LockIcon, label: 'Private', hint: 'Only you can see this post' },
+                ] as const
+              ).map(({ value, Icon, label, hint }) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={visibility === value}
+                  onClick={() => setVisibility(value)}
+                  className="flex w-full items-start gap-3 px-4 py-2.5 text-left hover:bg-line-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+                >
+                  <span className={`mt-0.5 ${visibility === value ? 'text-primary' : 'text-icon'}`}>
+                    <Icon className="size-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className={`block text-sm font-medium ${visibility === value ? 'text-primary' : 'text-ink-strong'}`}>
+                      {label}
+                    </span>
+                    <span className="block text-xs text-ink-faint">{hint}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </Dropdown>
+        </div>
       </div>
 
       {previewUrl ? (
@@ -128,38 +180,18 @@ export function Composer() {
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          {/* Public/Private — composer control the template lacks (post-card meta only) */}
-          <div role="radiogroup" aria-label="Post visibility" className="flex rounded-card border border-line p-0.5">
-            {(['public', 'private'] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                role="radio"
-                aria-checked={visibility === v}
-                onClick={() => setVisibility(v)}
-                className={`rounded-[4px] px-2.5 py-1 text-xs font-medium capitalize transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
-                  visibility === v ? 'bg-primary text-white' : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="submit"
-            disabled={!canPost}
-            className="flex h-10 items-center gap-2 rounded-card bg-accent px-4 text-sm font-medium text-white transition hover:shadow-pop focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 sm:px-5"
-          >
-            {createPost.isPending ? (
-              <Spinner className="size-3.5 border-white/40 border-t-white" />
-            ) : (
-              <PlaneIcon className="size-4" />
-            )}
-            Post
-          </button>
-        </div>
+        <button
+          type="submit"
+          disabled={!canPost}
+          className="flex h-10 shrink-0 items-center gap-2 rounded-card bg-accent px-5 text-sm font-medium text-white transition hover:shadow-pop focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60 sm:px-7"
+        >
+          {createPost.isPending ? (
+            <Spinner className="size-3.5 border-white/40 border-t-white" />
+          ) : (
+            <PlaneIcon className="size-4" />
+          )}
+          Post
+        </button>
       </div>
     </form>
   )

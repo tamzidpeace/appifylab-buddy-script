@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Avatar } from '../../components/Avatar'
 import { Dropdown } from '../../components/Dropdown'
+import { MoonGlyph, SunGlyph, useTheme } from '../../components/ThemeToggle'
 import { useAuth, useAuthedUser } from '../../lib/auth'
 import {
   Badge,
@@ -81,10 +82,10 @@ export function Navbar() {
           <img src="/assets/images/logo.svg" alt="Buddy Script" className="h-8" />
         </a>
 
-        {/* Search (decorative) — fills the gap between logo and icon nav */}
+        {/* Search (decorative) — pill on desktop; icon-only on mobile per the given design */}
         <form
           role="search"
-          className="relative mx-auto w-full max-w-[580px]"
+          className="relative mx-auto hidden w-full min-w-0 max-w-[580px] lg:block"
           onSubmit={(e) => e.preventDefault()}
         >
           <SearchIcon className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-icon" />
@@ -92,27 +93,34 @@ export function Navbar() {
             type="search"
             placeholder="input search text"
             aria-label="Search"
-            className="h-10 w-full rounded-full border border-transparent bg-canvas pl-11 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint hover:border-primary focus-visible:border-primary lg:h-11"
+            className="h-11 w-full rounded-full border border-transparent bg-canvas pl-11 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint hover:border-primary focus-visible:border-primary"
           />
         </form>
+        <button
+          type="button"
+          aria-label="Search"
+          className="ml-auto flex size-10 items-center justify-center rounded-full text-icon hover:bg-line-soft focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
+        >
+          <SearchIcon className="size-5" />
+        </button>
 
-        {/* Icon nav (decorative besides Home; matches template iconography + badges) */}
+        {/* Icon nav (decorative besides Home; template-exact glyphs + badges) */}
         <nav aria-label="Primary" className="hidden h-full items-center lg:flex">
-          {/* Home — active, template underline */}
-          <span className="relative flex h-full items-center px-5 text-primary">
+          {/* Home — active, full-width template underline (#00ACFF) */}
+          <span className="relative flex h-full items-center px-4 text-primary">
             <HomeIcon />
-            <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t bg-primary" aria-hidden />
+            <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#00ACFF]" aria-hidden />
           </span>
-          <span className="flex h-full items-center px-5 text-icon">
+          <span className="flex h-full items-center px-4 text-icon">
             <UsersIcon />
           </span>
-          <span className="flex h-full items-center px-5 text-icon">
+          <span className="relative flex h-full items-center px-4 text-icon">
             <span className="relative">
               <BellIcon />
               <Badge count={6} />
             </span>
           </span>
-          <span className="flex h-full items-center px-5 text-icon">
+          <span className="relative flex h-full items-center px-4 text-icon">
             <span className="relative">
               <ChatIcon />
               <Badge count={2} />
@@ -166,6 +174,7 @@ export function Navbar() {
 export function MobileNav() {
   const user = useAuthedUser()
   const onLogout = useLogout()
+  const { dark, toggle } = useTheme()
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement | null>(null)
 
@@ -198,6 +207,26 @@ export function MobileNav() {
               <span className="text-xs text-primary">View Profile</span>
             </div>
           </div>
+          {/* Theme switch — the template moves its "Switching Btn" into the mobile menu */}
+          <button
+            type="button"
+            onClick={toggle}
+            aria-pressed={dark}
+            className="flex w-full items-center gap-3 border-b border-line-soft px-4 py-3 text-left text-sm text-ink hover:bg-line-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+          >
+            {dark ? <SunGlyph className="size-4 text-accent" /> : <MoonGlyph className="size-4 text-accent" />}
+            <span className="flex-1">Dark Mode</span>
+            <span
+              className={`relative h-5 w-9 rounded-full transition-colors ${dark ? 'bg-primary' : 'bg-line'}`}
+              aria-hidden
+            >
+              <span
+                className={`absolute top-0.5 size-4 rounded-full bg-white shadow-card transition-all ${
+                  dark ? 'left-[18px]' : 'left-0.5'
+                }`}
+              />
+            </span>
+          </button>
           <button
             type="button"
             onClick={() => void onLogout()}

@@ -3,12 +3,12 @@ import {
   BookmarkIcon,
   FindFriendsIcon,
   GamingIcon,
-  GearIcon,
+  GroupIcon,
   InsightsIcon,
   LearningIcon,
   SavePostIcon,
   SearchIcon,
-  UsersIcon,
+  SettingsIcon,
 } from './icons'
 
 /**
@@ -45,9 +45,9 @@ const EXPLORE = [
   { label: 'Insights', icon: InsightsIcon, isNew: false },
   { label: 'Find friends', icon: FindFriendsIcon, isNew: false },
   { label: 'Bookmarks', icon: BookmarkIcon, isNew: false },
-  { label: 'Group', icon: UsersIcon, isNew: false },
+  { label: 'Group', icon: GroupIcon, isNew: false },
   { label: 'Gaming', icon: GamingIcon, isNew: true },
-  { label: 'Settings', icon: GearIcon, isNew: false },
+  { label: 'Settings', icon: SettingsIcon, isNew: false },
   { label: 'Save post', icon: SavePostIcon, isNew: false },
 ]
 
@@ -58,7 +58,10 @@ export function ExploreCard() {
         {EXPLORE.map(({ label, icon: Icon, isNew }) => (
           <li key={label} className="flex items-center justify-between py-2.5">
             <span className="flex cursor-pointer items-center gap-4 text-[15px] text-ink">
-              <Icon className="size-5 shrink-0 text-icon" />
+              {/* Fixed-width box centres the template glyphs (varying viewBoxes) so labels align */}
+              <span className="flex w-6 shrink-0 justify-center text-icon">
+                <Icon />
+              </span>
               {label}
             </span>
             {isNew ? (

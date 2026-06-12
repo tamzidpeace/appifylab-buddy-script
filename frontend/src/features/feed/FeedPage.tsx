@@ -92,7 +92,7 @@ export default function FeedPage() {
       <ThemeToggle />
       <main className="mx-auto w-full max-w-[1320px] px-4 pb-20 pt-[76px] lg:pb-6 lg:pt-[104px]">
         <div className="grid gap-6 lg:grid-cols-12">
-          <aside className="hidden lg:col-span-3 lg:block">
+          <aside className="hidden min-w-0 lg:col-span-3 lg:block">
             <div className="scrollbar-none sticky top-[104px] max-h-[calc(100vh-128px)] space-y-4 overflow-y-auto">
               <ExploreCard />
               <SuggestedPeople />
@@ -100,13 +100,14 @@ export default function FeedPage() {
             </div>
           </aside>
 
-          <section className="lg:col-span-6">
+          {/* min-w-0: stop wide content (post images) from blowing the auto grid track past the viewport */}
+          <section className="min-w-0 lg:col-span-6">
             <Stories />
             <Composer />
             <FeedList />
           </section>
 
-          <aside className="hidden lg:col-span-3 lg:block">
+          <aside className="hidden min-w-0 lg:col-span-3 lg:block">
             <div className="scrollbar-none sticky top-[104px] max-h-[calc(100vh-128px)] space-y-4 overflow-y-auto">
               <YouMightLike />
               <YourFriends />

@@ -67,4 +67,33 @@
 
 body {
   @apply bg-canvas font-sans text-ink antialiased;
+  /* Belt-and-braces against stray horizontal overflow; clip (not hidden) keeps sticky working */
+  overflow-x: clip;
+}
+
+/*
+ * Smooth theme switch: the toggle adds `.theme-transition` to <html> for ~300ms while it
+ * flips the `.dark` class, so every colour token eases instead of snapping. Scoped to the
+ * switch window only — it must not slow down hover states or other interactions.
+ */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease,
+    box-shadow 0.3s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition: none !important;
+  }
 }

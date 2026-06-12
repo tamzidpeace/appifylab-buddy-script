@@ -8,6 +8,7 @@ import { CommentSection } from './Comments'
 import { LikersModal, type LikersTarget } from './LikersModal'
 import { useDeletePost, useTogglePostLike } from './hooks'
 import { CommentIcon, ShareIcon, ThumbIcon } from './icons'
+import { ReactionStack } from './Reactions'
 
 function PostCardInner({ post }: { post: Post }) {
   const me = useAuthedUser()
@@ -90,43 +91,37 @@ function PostCardInner({ post }: { post: Post }) {
         </div>
       ) : null}
 
-      {/* Stats row — like count opens the likers modal ("who liked") */}
-      <div className="mt-3 flex items-center justify-between px-6 pb-3 text-[13px] text-ink-faint">
-        {post.like_count > 0 ? (
-          <button
-            type="button"
-            onClick={() => setLikersTarget({ kind: 'post', id: post.id })}
-            className="flex items-center gap-1.5 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
-            aria-label="See who liked this post"
-          >
-            <span className="flex size-5 items-center justify-center rounded-full border-2 border-surface bg-primary text-white">
-              <ThumbIcon filled className="size-[11px]" />
-            </span>
-            {post.like_count}
-          </button>
-        ) : (
-          <span />
-        )}
-        {post.comment_count > 0 ? (
-          <button
-            type="button"
-            onClick={() => setCommentsOpen((o) => !o)}
-            className="hover:underline focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            <span className="font-medium text-ink-muted">{post.comment_count}</span> Comment
-            {post.comment_count === 1 ? '' : 's'}
-          </button>
-        ) : null}
+      {/* Stats row — liker stack opens the likers modal ("who liked"); comment/share counts right */}
+      <div className="mb-3 mt-3 flex items-center justify-between px-6 text-sm text-ink-faint">
+        <ReactionStack
+          count={post.like_count}
+          likers={post.likers_preview}
+          onClick={() => setLikersTarget({ kind: 'post', id: post.id })}
+        />
+        <div className="flex items-center gap-4">
+          {post.comment_count > 0 ? (
+            <button
+              type="button"
+              onClick={() => setCommentsOpen((o) => !o)}
+              className="hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <span className="font-medium text-ink-muted">{post.comment_count}</span> Comment
+              {post.comment_count === 1 ? '' : 's'}
+            </button>
+          ) : null}
+          {/* Share — decorative count placeholder (sharing is outside the spec) */}
+          <span>Share</span>
+        </div>
       </div>
 
-      {/* Action row — template "_feed_inner_timeline_reaction" (inset strip in dark mode) */}
-      <div className="mx-6 flex rounded-card border-y border-line-soft dark:border-transparent dark:bg-inset">
+      {/* Action row — template "_feed_inner_timeline_reaction": #FBFCFD strip, active #e4f1fd */}
+      <div className="mx-6 flex gap-1 rounded-card bg-[#FBFCFD] p-2 dark:bg-inset">
         <button
           type="button"
           onClick={() => toggleLike.mutate()}
           aria-pressed={post.liked_by_me}
-          className={`flex flex-1 items-center justify-center gap-2 rounded-card py-2.5 text-sm font-medium transition-colors hover:bg-line-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary dark:hover:bg-[#123150] ${
-            post.liked_by_me ? 'text-primary dark:bg-[#123150]' : 'text-ink-muted'
+          className={`flex flex-1 items-center justify-center gap-2 rounded-card py-2.5 text-sm font-medium transition-colors hover:bg-[#e4f1fd] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary dark:hover:bg-[#123150] ${
+            post.liked_by_me ? 'bg-[#e4f1fd] text-primary dark:bg-[#123150]' : 'text-ink-muted'
           }`}
         >
           <ThumbIcon filled={post.liked_by_me} />
@@ -136,13 +131,13 @@ function PostCardInner({ post }: { post: Post }) {
           type="button"
           onClick={() => setCommentsOpen((o) => !o)}
           aria-expanded={commentsOpen}
-          className="flex flex-1 items-center justify-center gap-2 rounded-card py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-line-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary dark:hover:bg-[#123150]"
+          className="flex flex-1 items-center justify-center gap-2 rounded-card py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-[#e4f1fd] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary dark:hover:bg-[#123150]"
         >
           <CommentIcon />
           Comment
         </button>
         {/* Share — template row item; decorative (sharing is outside the spec) */}
-        <span className="flex flex-1 items-center justify-center gap-2 py-2.5 text-sm font-medium text-ink-muted">
+        <span className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-card py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-[#e4f1fd] dark:hover:bg-[#123150]">
           <ShareIcon />
           Share
         </span>

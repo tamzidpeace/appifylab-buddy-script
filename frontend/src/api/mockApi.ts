@@ -183,6 +183,17 @@ function likedByMe(target: 'post' | 'comment', targetId: number, me: number): bo
   return db.likes.some((l) => l.target === target && l.target_id === targetId && l.user_id === me)
 }
 
+/** Most-recent likers as a small avatar-stack preview (newest first). */
+function likersPreview(target: 'post' | 'comment', targetId: number, limit = 3): User[] {
+  return db.likes
+    .filter((l) => l.target === target && l.target_id === targetId)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, limit)
+    .map((l) => db.users.find((u) => u.id === l.user_id))
+    .filter((u): u is DbUser => Boolean(u))
+    .map(toUser)
+}
+
 function toPost(p: DbPost, me: number): Post {
   const author = db.users.find((u) => u.id === p.user_id)
   if (!author) throw new ApiError(500, 'Mock data integrity error')
@@ -195,6 +206,7 @@ function toPost(p: DbPost, me: number): Post {
     like_count: likeCount('post', p.id),
     comment_count: db.comments.filter((c) => c.post_id === p.id).length,
     liked_by_me: likedByMe('post', p.id, me),
+    likers_preview: likersPreview('post', p.id),
     created_at: p.created_at,
   }
 }
@@ -213,6 +225,7 @@ function toComment(c: DbComment, me: number): Comment {
     parent_id: c.parent_id,
     like_count: likeCount('comment', c.id),
     liked_by_me: likedByMe('comment', c.id, me),
+    likers_preview: likersPreview('comment', c.id),
     replies,
     created_at: c.created_at,
   }

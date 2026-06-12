@@ -45,10 +45,10 @@ export function Stories() {
         </button>
       </div>
 
-      {/* Mobile circles */}
+      {/* Mobile circles — template `_card_story_img`: 60px, 3px border (blue active / #C5C5C5) */}
       <div className="mb-4 flex gap-4 overflow-x-auto pb-1 md:hidden">
-        <div className="flex w-16 shrink-0 flex-col items-center gap-1.5">
-          <span className="relative size-16 overflow-hidden rounded-full">
+        <div className="flex w-[66px] shrink-0 flex-col items-center gap-1.5">
+          <span className="relative size-[66px] overflow-hidden rounded-full">
             <img src="/assets/images/mobile_story_img.png" alt="" className="h-full w-full object-cover" />
             <span className="absolute inset-0 flex items-center justify-center">
               <span className="flex size-7 items-center justify-center rounded-full border-2 border-white bg-accent text-white">
@@ -58,14 +58,18 @@ export function Stories() {
               </span>
             </span>
           </span>
-          <p className="text-xs font-medium text-accent">Your Story</p>
+          <p className="whitespace-nowrap text-sm font-medium text-primary">Your Story</p>
         </div>
         {[...PEOPLE, ...PEOPLE].map((p, i) => (
-          <div key={i} className="flex w-16 shrink-0 flex-col items-center gap-1.5">
-            <span className={`size-16 overflow-hidden rounded-full ring-2 ring-offset-2 ring-offset-canvas ${i % 2 === 0 ? 'ring-accent' : 'ring-line'}`}>
-              <img src={p.mobile} alt="" className="h-full w-full object-cover" />
+          <div key={i} className="flex w-[66px] shrink-0 flex-col items-center gap-1.5">
+            <span
+              className={`size-[66px] overflow-hidden rounded-full border-[3px] ${
+                i % 2 === 0 ? 'border-primary' : 'border-[#C5C5C5]'
+              }`}
+            >
+              <img src={p.mobile} alt="" className="h-full w-full rounded-full object-cover" />
             </span>
-            <p className="w-16 truncate text-center text-xs text-ink-muted">{p.name.split(' ')[0]}…</p>
+            <p className="w-[66px] truncate text-center text-sm text-ink">{p.name.split(' ')[0]}…</p>
           </div>
         ))}
       </div>

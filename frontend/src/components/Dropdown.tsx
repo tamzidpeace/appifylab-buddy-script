@@ -7,11 +7,13 @@ export function Dropdown({
   buttonLabel,
   children,
   panelClassName = 'w-48',
+  triggerClassName = 'rounded-full p-2 hover:bg-line-soft focus-visible:outline-2 focus-visible:outline-primary',
 }: {
   button: ReactNode
   buttonLabel: string
   children: ReactNode
   panelClassName?: string
+  triggerClassName?: string
 }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement | null>(null)
@@ -39,7 +41,7 @@ export function Dropdown({
         aria-label={buttonLabel}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="rounded-full p-2 hover:bg-line-soft focus-visible:outline-2 focus-visible:outline-primary"
+        className={triggerClassName}
       >
         {button}
       </button>

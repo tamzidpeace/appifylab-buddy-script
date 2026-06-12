@@ -26,6 +26,8 @@ export interface Post {
   like_count: number
   comment_count: number
   liked_by_me: boolean
+  /** Denormalized preview of the most recent likers (avatars stack); full list via postLikers. */
+  likers_preview?: User[]
   created_at: string
 }
 
@@ -36,6 +38,8 @@ export interface Comment {
   parent_id: number | null
   like_count: number
   liked_by_me: boolean
+  /** Denormalized preview of the most recent likers (avatars stack); full list via commentLikers. */
+  likers_preview?: User[]
   replies: Comment[]
   created_at: string
 }
