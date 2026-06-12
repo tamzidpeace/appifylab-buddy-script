@@ -1,0 +1,13 @@
+# Dev-only additions — auto-merged by `docker compose up`.
+# Demo mode (SPA built into backend/public) runs without it: docker compose -f docker-compose.yml up
+services:
+  node:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host"
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8080
