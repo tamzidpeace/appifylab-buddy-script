@@ -1,0 +1,87 @@
+import { create } from 'zustand'
+
+/**
+ * Theme state in Zustand. The `.dark` class on <html> + the `theme` localStorage key remain
+ * the rendered source of truth (the pre-paint script in index.html reads them to avoid a flash);
+ * the store mirrors that boolean so every consumer (desktop pill, mobile menu switch) shares it.
+ */
+interface ThemeStore {
+  dark: boolean
+  toggle: () => void
+}
+
+export const useThemeStore = create<ThemeStore>((set, get) => ({
+  dark: document.documentElement.classList.contains('dark'),
+  toggle: () => {
+    const next = !get().dark
+    const root = document.documentElement
+    root.classList.add('theme-transition')
+    root.classList.toggle('dark', next)
+    localStorage.setItem('theme', next ? 'dark' : 'light')
+    window.setTimeout(() => root.classList.remove('theme-transition'), 350)
+    set({ dark: next })
+  },
+}))
+
+/** Convenience facade so consumers keep using `const { dark, toggle } = useTheme()`. */
+export function useTheme() {
+  const dark = useThemeStore((s) => s.dark)
+  const toggle = useThemeStore((s) => s.toggle)
+  return { dark, toggle }
+}
+
+export function SunGlyph({ className }: { className?: string }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden className={className}>
+      <circle cx="12" cy="12" r="4.389" transform="rotate(-90 12 12)" />
+      <path
+        strokeLinecap="round"
+        d="M3.444 12H1M23 12h-2.444M5.95 5.95L4.222 4.22M19.778 19.779L18.05 18.05M12 3.444V1M12 23v-2.445M18.05 5.95l1.728-1.729M4.222 19.779L5.95 18.05"
+      />
+    </svg>
+  )
+}
+
+export function MoonGlyph({ className }: { className?: string }) {
+  return (
+    <svg width="11" height="16" viewBox="0 0 11 16" fill="currentColor" aria-hidden className={className}>
+      <path d="M2.727 14.977l.04-.498-.04.498zm-1.72-.49l.489-.11-.489.11zM3.232 1.212L3.514.8l-.282.413zM9.792 8a6.5 6.5 0 00-6.5-6.5v-1a7.5 7.5 0 017.5 7.5h-1zm-6.5 6.5a6.5 6.5 0 006.5-6.5h1a7.5 7.5 0 01-7.5 7.5v-1zm-.525-.02c.173.013.348.02.525.02v1c-.204 0-.405-.008-.605-.024l.08-.997zm-.261-1.83A6.498 6.498 0 005.792 7h1a7.498 7.498 0 01-3.791 6.52l-.495-.87zM5.792 7a6.493 6.493 0 00-2.841-5.374L3.514.8A7.493 7.493 0 016.792 7h-1zm-3.105 8.476c-.528-.042-.985-.077-1.314-.155-.316-.075-.746-.242-.854-.726l.977-.217c-.028-.124-.145-.09.106-.03.237.056.6.086 1.165.131l-.08.997zm.314-1.956c-.622.354-1.045.596-1.31.792a.967.967 0 00-.204.185c-.01.013.027-.038.009-.12l-.977.218a.836.836 0 01.144-.666c.112-.162.27-.3.433-.42.324-.24.814-.519 1.41-.858L3 13.52z" />
+    </svg>
+  )
+}
+
+/**
+ * The template's floating "Switching Btn" (feed.html lines 27-48, main.css `_layout_swithing_btn`):
+ * a vertical pill pinned to the right edge with a sliding knob + a mode icon at the opposite end.
+ *   - Light: solid blue pill, white knob on top, white moon below.
+ *   - Dark:  transparent pill (page colour) + blue border, sun on top, blue knob below.
+ * Desktop only — like the template (responsive.css hides it on mobile; the switch moves into
+ * the mobile menu, see MobileNav).
+ */
+export function ThemeToggle() {
+  const { dark, toggle } = useTheme()
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={dark}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className={`fixed right-3 top-1/2 z-40 hidden h-[66px] w-8 -translate-y-1/2 flex-col items-center justify-between rounded-full border py-[7px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:flex ${
+        dark ? 'border-primary bg-canvas' : 'border-primary bg-primary'
+      }`}
+    >
+      {dark ? (
+        <>
+          <SunGlyph className="text-white" />
+          <span className="size-[18px] rounded-full bg-primary" aria-hidden />
+        </>
+      ) : (
+        <>
+          <span className="size-[18px] rounded-full bg-white" aria-hidden />
+          <MoonGlyph className="text-white" />
+        </>
+      )}
+    </button>
+  )
+}
