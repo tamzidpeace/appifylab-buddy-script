@@ -1,4 +1,4 @@
-.PHONY: up build down fresh seed test pint stan logs sh psql
+.PHONY: up build down fresh seed test test-db pint stan logs sh psql
 
 up:            ## Boot the full stack (dev mode incl. Vite HMR)
 	docker compose up -d --build
@@ -15,7 +15,10 @@ fresh:         ## Drop + remigrate + seed (~10k posts, counters reconciled)
 seed:          ## Re-run seeders only
 	docker compose exec app php artisan db:seed
 
-test:          ## Backend test suite (Pest)
+test-db:       ## Ensure the dedicated Postgres test database exists
+	docker compose exec -T db sh -c "psql -U app -d social_feed -tc \"SELECT 1 FROM pg_database WHERE datname = 'social_feed_test'\" | grep -q 1 || createdb -U app social_feed_test"
+
+test: test-db  ## Backend test suite (Pest, runs on social_feed_test)
 	docker compose exec app php artisan test
 
 pint:          ## PHP code style check

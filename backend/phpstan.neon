@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - app
+    ignoreErrors:
+        # BaseRepository is a generic reusable base (st-inventory-pos pattern): its
+        # find/all/paginate call the models' `filter` scope (App\Models\Concerns\Filterable).
+        # Over the bounded template TModel the scope macro can't be resolved statically,
+        # though every concrete model provides it.
+        -
+            message: '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder<.*>::filter\(\)#'
+            path: app/Repositories/BaseRepository.php
