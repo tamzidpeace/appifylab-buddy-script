@@ -5,7 +5,7 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 
 /**
- * Regression-tests the UNION ALL arm predicates (PLAN.md §6): the author's public posts
+ * Regression-tests the UNION ALL arm predicates : the author's public posts
  * must not duplicate across arms, ties on created_at must break on id, and walking the
  * cursor must produce no duplicates or gaps.
  */
@@ -39,7 +39,7 @@ it('paginates the feed newest-first with no duplicates or gaps across pages', fu
     expect($first['data'])->toHaveCount(10)
         ->and($first['next_cursor'])->not->toBeNull();
 
-    $second = $this->actingAs($me)->getJson('/api/posts?cursor='.$first['next_cursor'])->assertOk()->json();
+    $second = $this->actingAs($me)->getJson('/api/posts?cursor=' . $first['next_cursor'])->assertOk()->json();
     expect($second['data'])->toHaveCount(3)
         ->and($second['next_cursor'])->toBeNull();
 

@@ -6,7 +6,7 @@ use App\Http\Controllers\Api\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
 
 /*
- * Session-bound auth endpoints (PLAN.md §7) — kept on their /api/* contract paths but
+ * Session-bound auth endpoints  — kept on their /api/* contract paths but
  * registered in the web group so they get the session + CSRF stack unconditionally
  * (Sanctum SPA cookie mode: the SPA fetches /sanctum/csrf-cookie, then posts here).
  */

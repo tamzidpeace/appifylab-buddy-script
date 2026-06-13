@@ -37,7 +37,7 @@ class Post extends Model implements HasMedia
     /**
      * The single image attached to a post (Media Library). Stored on the default
      * filesystem disk — MinIO/s3 in the running stack, local in tests — so the
-     * browser-facing URL honours the AWS_URL split (PLAN.md §3). Adding a new image
+     * browser-facing URL honours the AWS_URL split . Adding a new image
      * replaces the previous one.
      */
     public function registerMediaCollections(): void

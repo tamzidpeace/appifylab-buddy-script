@@ -71,7 +71,7 @@ Route → single-action Controller (__invoke) → FormRequest (validate) → DTO
 - **Contracts + Repositories.** Every DB operation lives behind a `*Contract` interface implemented
   by a repository extending a generic `BaseRepository<TModel>`. Services depend on the contract, not
   Eloquent, so the data layer is swappable and unit-testable. (This layer was adopted deliberately to
-  match the owner's main codebase; see §11.)
+  match the owner's main codebase;)
 - **Services hold logic and own transactions** — `LikeService::toggle`, `CommentService::create`,
   `PostService::delete`. Controllers are thin.
 - **DTOs** (`app/Data/*`) cross the FormRequest→Service boundary as readonly value objects.
@@ -176,8 +176,7 @@ statement aborts the whole transaction on Postgres.)
 
 **Reconciliation backstop.** `counters:reconcile` recomputes every counter from source rows
 (`UPDATE … SET like_count = (SELECT COUNT(*) …)`), run nightly by the scheduler and as the seeder's
-final step (chunked bulk inserts bypass the increment path). At demo scale it's a full pass; the
-chunked variant for real scale is in §10.5.
+final step (chunked bulk inserts bypass the increment path). At demo scale it's a full pass.
 
 **Polymorphic-like cleanup.** `likeable_id` carries no FK, so deleting a post removes its likes and
 its comments' likes **in the same transaction** (`PostService::delete`); comments cascade via their
@@ -251,7 +250,7 @@ primary briefly, or merge it client-side (already done optimistically).
 Because the timeline is **global and viewer-agnostic**, the first page (or two) of the public feed is
 identical for everyone — cache it once in Redis and serve nearly all feed-opens from memory.
 `liked_by_me`/`likers_preview` stay per-viewer and are hydrated on top of the cached page (the read
-path already separates them, §4). Invalidate on new public post, or refresh on a short TTL. This is
+path already separates them). Invalidate on new public post, or refresh on a short TTL. This is
 the single biggest read win and is only possible because there's no fan-out.
 
 ### 9.3 Monthly range partitioning of `posts` — *trigger: tens of millions of rows*
@@ -295,10 +294,10 @@ matter. Indexing rides the existing Horizon queue.
   unjustified for a 4-model app; it was added deliberately to match the owner's `st-inventory-pos`
   conventions and keep the data layer behind testable contracts. The cost is more files; the benefit
   is consistency with the main codebase and a swappable data layer.
-- **Polymorphic likes** over typed tables (see §9.7) — kept for idiomatic simplicity now, with the
+- **Polymorphic likes** over typed tables — kept for idiomatic simplicity now, with the
   split documented as the scale path.
-- **Replies in full** (1 level) — bounded and simple for the demo; pagination is §9.6.
-- **Full-scan reconciliation** — correct and trivial at demo scale; the chunked variant is §9.5.
+- **Replies in full** (1 level) — bounded and simple for the demo; pagination is.
+- **Full-scan reconciliation** — correct and trivial at demo scale; the chunked variant is.
 - **Larastan level 6** added in dev (the source project has no static analysis) — cheap type-drift
   insurance.
 

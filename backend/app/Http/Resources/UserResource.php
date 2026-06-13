@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Public user shape from the frozen contract (PLAN.md §7) — works over a User model or
+ * Public user shape from the frozen contract  — works over a User model or
  * a plain row exposing id / first_name / last_name / avatar_path. Never serializes the
  * model directly, so hidden fields can't leak.
  *

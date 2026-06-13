@@ -53,7 +53,7 @@ class PostService
     }
 
     /**
-     * Polymorphic likes carry no FK (PLAN.md §6), so the post's likes and its comments'
+     * Polymorphic likes carry no FK , so the post's likes and its comments'
      * likes are removed in the same transaction as the post; comments cascade via their
      * post_id FK, and Media Library purges the image + conversions from disk on model
      * deletion (InteractsWithMedia), so no manual file cleanup is needed.

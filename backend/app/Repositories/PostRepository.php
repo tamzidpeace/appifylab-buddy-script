@@ -34,7 +34,7 @@ class PostRepository extends BaseRepository implements PostContract
      * Keyset feed as two UNION ALL arms — public posts (partial index) and the viewer's
      * own private posts (author index). A single OR predicate would defeat the partial
      * index, and the private filter on arm 2 stops the viewer's public posts appearing in
-     * both arms (PLAN.md §6). Each arm is keyset-limited, merged, then re-limited;
+     * both arms . Each arm is keyset-limited, merged, then re-limited;
      * cursor = (created_at, id) so latency is constant at any depth.
      *
      * @return array{posts: Collection<int, Post>, next_cursor: string|null}
@@ -56,7 +56,7 @@ class PostRepository extends BaseRepository implements PostContract
             $arm->orderByDesc('created_at')->orderByDesc('id')->limit($limit);
         }
 
-        $sql = '('.$public->toSql().') UNION ALL ('.$own->toSql().') ORDER BY created_at DESC, id DESC LIMIT ?';
+        $sql = '(' . $public->toSql() . ') UNION ALL (' . $own->toSql() . ') ORDER BY created_at DESC, id DESC LIMIT ?';
         $rows = collect(DB::select($sql, [...$public->getBindings(), ...$own->getBindings(), $limit]));
 
         $nextCursor = null;
@@ -67,7 +67,7 @@ class PostRepository extends BaseRepository implements PostContract
         }
 
         /** @var Collection<int, Post> $posts */
-        $posts = Post::hydrate($rows->map(fn (object $row) => (array) $row)->all());
+        $posts = Post::hydrate($rows->map(fn(object $row) => (array) $row)->all());
         $posts->load('author', 'media');
 
         return ['posts' => $posts, 'next_cursor' => $nextCursor];
@@ -90,7 +90,7 @@ class PostRepository extends BaseRepository implements PostContract
 
     /**
      * Move a denormalized counter via the query builder so updated_at stays untouched
-     * (HOT updates, no index churn — PLAN.md §6).
+     * (HOT updates, no index churn).
      */
     private function adjustCounter(int $id, string $column, int $delta): void
     {

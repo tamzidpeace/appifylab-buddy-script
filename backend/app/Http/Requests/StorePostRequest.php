@@ -18,7 +18,7 @@ final class StorePostRequest extends FormRequest
 
     /**
      * A post needs a body or an image (or both); uploads are mime- and size-capped
-     * before they ever reach storage (PLAN.md §5).
+     * before they ever reach storage .
      *
      * @return array<string, list<mixed>>
      */

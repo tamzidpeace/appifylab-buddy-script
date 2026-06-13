@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Comment shape from the frozen contract (PLAN.md §7) — replies nested in full
+ * Comment shape from the frozen contract  — replies nested in full
  * (oldest-first, empty array on reply nodes), like state attached by AttachLikeState.
  *
  * @property-read int $id

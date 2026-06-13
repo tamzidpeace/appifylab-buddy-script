@@ -14,7 +14,7 @@ use App\Http\Controllers\Api\Posts\StorePostController;
 use Illuminate\Support\Facades\Route;
 
 /*
- * The frozen API contract's data routes (PLAN.md §7) — one route per single-action
+ * The frozen API contract's data routes  — one route per single-action
  * controller. The session-bound auth routes (register / login / logout) live in
  * routes/web.php so they ride the web group's session + CSRF stack while keeping
  * their /api/* paths — the canonical Sanctum SPA cookie-mode shape.

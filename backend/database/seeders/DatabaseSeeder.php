@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
 
     private const SHOWCASE_IMAGE_POSTS = 24;
 
-    /** @var list<string> Template avatars served by the SPA (PLAN.md §6 avatar provenance). */
+    /** @var list<string> Template avatars served by the SPA. */
     private const AVATARS = [
         '/assets/images/people1.png',
         '/assets/images/people2.png',
@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
     ];
 
     /**
-     * Demo-scale dataset proving the read path (PLAN.md §10): ~10k posts with comments,
+     * Demo-scale dataset proving the read path : ~10k posts with comments,
      * replies and likes — all via chunked bulk inserts that bypass the write-time counter
      * increments, so the final step reconciles counters through the same command the
      * scheduler runs nightly (doubles as on-camera proof that path works). A handful of
@@ -84,12 +84,12 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::factory(58)
-            ->sequence(fn ($sequence) => ['avatar_path' => self::AVATARS[$sequence->index % count(self::AVATARS)]])
+            ->sequence(fn($sequence) => ['avatar_path' => self::AVATARS[$sequence->index % count(self::AVATARS)]])
             ->create();
 
         $this->command->info('Users seeded (alice@example.com / bob@example.com, password: "password").');
 
-        return User::query()->pluck('id')->map(fn ($id) => (int) $id)->all();
+        return User::query()->pluck('id')->map(fn($id) => (int) $id)->all();
     }
 
     /**
@@ -126,9 +126,9 @@ class DatabaseSeeder extends Seeder
             DB::table('posts')->insert($rows);
         }
 
-        $this->command->info(number_format(self::POSTS).' posts seeded.');
+        $this->command->info(number_format(self::POSTS) . ' posts seeded.');
 
-        return DB::table('posts')->pluck('id')->map(fn ($id) => (int) $id)->all();
+        return DB::table('posts')->pluck('id')->map(fn($id) => (int) $id)->all();
     }
 
     /**
@@ -199,9 +199,9 @@ class DatabaseSeeder extends Seeder
             DB::table('comments')->insert($chunk);
         }
 
-        $this->command->info(number_format(count($topLevel)).' comments + '.number_format(count($replies)).' replies seeded.');
+        $this->command->info(number_format(count($topLevel)) . ' comments + ' . number_format(count($replies)) . ' replies seeded.');
 
-        return DB::table('comments')->pluck('id')->map(fn ($id) => (int) $id)->all();
+        return DB::table('comments')->pluck('id')->map(fn($id) => (int) $id)->all();
     }
 
     /**
@@ -238,7 +238,7 @@ class DatabaseSeeder extends Seeder
             DB::table('likes')->insertOrIgnore($chunk);
         }
 
-        $this->command->info('Likes seeded ('.number_format(count($pairs)).' pairs before dedupe).');
+        $this->command->info('Likes seeded (' . number_format(count($pairs)) . ' pairs before dedupe).');
     }
 
     /**
@@ -260,16 +260,16 @@ class DatabaseSeeder extends Seeder
 
         $attached = 0;
         foreach ($posts as $index => $post) {
-            $asset = __DIR__.'/assets/'.$assets[$index % count($assets)];
+            $asset = __DIR__ . '/assets/' . $assets[$index % count($assets)];
             try {
                 $post->addMedia($asset)->preservingOriginal()->toMediaCollection('image');
                 $attached++;
             } catch (Throwable $e) {
-                $this->command->warn('Object storage unreachable ('.$e->getMessage().') — skipping showcase images.');
+                $this->command->warn('Object storage unreachable (' . $e->getMessage() . ') — skipping showcase images.');
                 break;
             }
         }
 
-        $this->command->info($attached.' posts given a showcase image (Media Library → MinIO).');
+        $this->command->info($attached . ' posts given a showcase image (Media Library → MinIO).');
     }
 }

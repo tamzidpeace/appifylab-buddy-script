@@ -17,7 +17,7 @@ final class RegisterRequest extends FormRequest
 
     /**
      * Normalize the email before validation so the unique check and stored value
-     * are always lowercase (PLAN.md §5).
+     * are always lowercase.
      */
     protected function prepareForValidation(): void
     {

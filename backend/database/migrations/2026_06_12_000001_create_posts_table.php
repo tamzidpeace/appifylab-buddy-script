@@ -10,7 +10,7 @@ return new class extends Migration
     /**
      * Posts with denormalized counters. The partial index serves the public feed arm,
      * the author index serves the "my own posts" arm; the CHECK constraint guards
-     * visibility at the DB level without a native PG enum (PLAN.md §6).
+     * visibility at the DB level without a native PG enum .
      */
     public function up(): void
     {

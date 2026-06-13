@@ -50,7 +50,7 @@ class CommentService
 
     /**
      * One reply level max: parent_id must reference a top-level comment of the same post,
-     * 422 otherwise (PLAN.md §6). comment_count counts replies too and is incremented in
+     * 422 otherwise . comment_count counts replies too and is incremented in
      * the same transaction.
      */
     public function create(User $user, Post $post, CreateCommentData $data): Comment

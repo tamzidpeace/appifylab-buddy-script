@@ -2,7 +2,7 @@
 
 /**
  * CORS locked to the SPA origins with credentials support — required for Sanctum's
- * cookie-based SPA auth from the Vite dev server (PLAN.md §5). In demo mode the SPA
+ * cookie-based SPA auth from the Vite dev server. In demo mode the SPA
  * is served same-origin on :8080 and CORS never triggers.
  */
 return [

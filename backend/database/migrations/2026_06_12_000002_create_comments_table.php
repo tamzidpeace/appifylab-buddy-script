@@ -9,7 +9,7 @@ return new class extends Migration
     /**
      * Adjacency-list comments capped at one reply level (parent_id must reference a
      * top-level comment — enforced in the CreateComment action). The composite index
-     * covers the per-post comment tree access path (PLAN.md §6).
+     * covers the per-post comment tree access path .
      */
     public function up(): void
     {

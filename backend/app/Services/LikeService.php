@@ -21,7 +21,7 @@ class LikeService
     ) {}
 
     /**
-     * Race-safe, Postgres-correct toggle (PLAN.md §6): add = INSERT ... ON CONFLICT DO
+     * Race-safe, Postgres-correct toggle : add = INSERT ... ON CONFLICT DO
      * NOTHING, remove = plain DELETE, and the denormalized counter moves only when the
      * affected-rows count is exactly 1 — the insert/delete is the serialization point, so
      * repeat or concurrent calls can never double-count. The whole toggle is one
