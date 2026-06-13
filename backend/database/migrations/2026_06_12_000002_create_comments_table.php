@@ -7,9 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Adjacency-list comments capped at one reply level (parent_id must reference a
-     * top-level comment — enforced in the CreateComment action). The composite index
-     * covers the per-post comment tree access path (PLAN.md §6).
+     * Adjacency-list comments capped at one reply level, indexed for the per-post comment tree.
      */
     public function up(): void
     {

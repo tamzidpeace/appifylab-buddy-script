@@ -14,10 +14,7 @@ final class ReconcileCounters extends Command
     protected $description = 'Recompute denormalized like/comment counters from source-of-truth rows';
 
     /**
-     * Drift backstop for the write-time counter updates (PLAN.md §6): full
-     * correlated-subquery rewrite — fine at demo scale, the chunked variant for real
-     * scale is an ARCHITECTURE.md note. Also the seeder's final step, since chunked
-     * bulk inserts bypass the increment path.
+     * Recompute the denormalized counters from source rows to correct any drift.
      */
     public function handle(): int
     {

@@ -1,8 +1,5 @@
+import { axiosApi } from '@/api/axiosApi'
 import type { ApiClient } from '@/api/client'
-import { mockApi } from '@/api/mockApi'
 
-/**
- * THE integration swap point (PLAN.md M3): replace mockApi with the Axios client.
- * Everything in the app imports `api` from here — nothing else changes at swap time.
- */
-export const api: ApiClient = mockApi
+// Swap point for the API implementation. Use axiosApi for the real backend, mockApi for offline UI work.
+export const api: ApiClient = axiosApi

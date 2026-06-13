@@ -1,12 +1,8 @@
-/**
- * Shared template iconography. The header-nav and Explore glyphs are the template's EXACT
- * SVG paths (feed.html), with #666/#000 swapped for currentColor so the dark scheme and
- * active states recolour them via text-*. The rest are matching feather-style helpers.
- */
+// Shared icon set. SVGs use currentColor so theme and active states recolour them via text-*.
 
 type IconProps = { className?: string }
 
-/* ── Header nav (feed.html lines 73-90, 459 — filled template glyphs) ─────── */
+/* Header nav */
 
 export function HomeIcon({ className }: IconProps) {
   return (
@@ -41,7 +37,7 @@ export function ChatIcon({ className }: IconProps) {
   )
 }
 
-/* ── Explore sidebar (feed.html lines 663-709 — exact template paths) ─────── */
+/* Explore sidebar */
 
 export function LearningIcon({ className }: IconProps) {
   return (
@@ -112,7 +108,7 @@ export function SavePostIcon({ className }: IconProps) {
   )
 }
 
-/* ── Composer / post / chrome (feather helpers) ───────────────────────────── */
+/* Composer / post / chrome */
 
 export function SearchIcon({ className }: IconProps) {
   return (

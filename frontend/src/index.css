@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* Class-strategy dark mode — the template's "_dark_wrapper" switch, applied on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -9,7 +9,7 @@
  * ink/muted text colors, canvas background, 6px card radius, Poppins everywhere.
  */
 @theme {
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
   --color-primary: #1890ff; /* template --color5: CTA buttons, active states */
   --color-accent: #377dff; /* template dropdown/icon blue */
@@ -51,7 +51,7 @@
   --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-/* Long-feed rendering win (PLAN.md §8): skip offscreen post-card rendering */
+/* Long-feed rendering win : skip offscreen post-card rendering */
 @utility cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;

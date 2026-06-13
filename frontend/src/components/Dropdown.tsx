@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
-/** Replaces the template's Bootstrap dropdown plugin with React state + click-outside. */
+// Dropdown with React state and click-outside / Escape to close.
 export function Dropdown({
   button,
   buttonLabel,

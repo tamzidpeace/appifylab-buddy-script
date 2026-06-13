@@ -1,10 +1,6 @@
 import { create } from 'zustand'
 
-/**
- * Theme state in Zustand. The `.dark` class on <html> + the `theme` localStorage key remain
- * the rendered source of truth (the pre-paint script in index.html reads them to avoid a flash);
- * the store mirrors that boolean so every consumer (desktop pill, mobile menu switch) shares it.
- */
+// Theme state. The `.dark` class on <html> and the `theme` localStorage key are the source of truth; the store mirrors that boolean.
 interface ThemeStore {
   dark: boolean
   toggle: () => void
@@ -23,7 +19,6 @@ export const useThemeStore = create<ThemeStore>((set, get) => ({
   },
 }))
 
-/** Convenience facade so consumers keep using `const { dark, toggle } = useTheme()`. */
 export function useTheme() {
   const dark = useThemeStore((s) => s.dark)
   const toggle = useThemeStore((s) => s.toggle)
@@ -50,14 +45,7 @@ export function MoonGlyph({ className }: { className?: string }) {
   )
 }
 
-/**
- * The template's floating "Switching Btn" (feed.html lines 27-48, main.css `_layout_swithing_btn`):
- * a vertical pill pinned to the right edge with a sliding knob + a mode icon at the opposite end.
- *   - Light: solid blue pill, white knob on top, white moon below.
- *   - Dark:  transparent pill (page colour) + blue border, sun on top, blue knob below.
- * Desktop only — like the template (responsive.css hides it on mobile; the switch moves into
- * the mobile menu, see MobileNav).
- */
+// Floating theme toggle pill pinned to the right edge. Desktop only; the switch moves into the mobile menu on small screens.
 export function ThemeToggle() {
   const { dark, toggle } = useTheme()
 

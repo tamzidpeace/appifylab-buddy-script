@@ -78,12 +78,7 @@ function FeedList() {
   )
 }
 
-/**
- * Template 3-column shell (3/6/3). "All 3 sides are scrollable": the sidebars are sticky
- * below the fixed header and scroll independently inside their own viewport-height box;
- * the middle column scrolls with the page. Below lg the sidebars collapse, the header
- * shrinks to logo + search, and MobileNav pins the icon bar to the bottom.
- */
+// Three-column shell. Sidebars are sticky and scroll independently; the middle column scrolls with the page. Sidebars collapse below lg.
 export default function FeedPage() {
   return (
     <div className="min-h-screen bg-canvas">

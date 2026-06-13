@@ -23,9 +23,7 @@ use Illuminate\Support\ServiceProvider;
 class RepositoryServiceProvider extends ServiceProvider
 {
     /**
-     * Bind each repository contract to its implementation, seeding the request params +
-     * model instance the BaseRepository constructor expects (st-inventory-pos pattern).
-     * Services are concrete classes whose contract dependencies the container auto-wires.
+     * Bind each repository contract to its implementation with the request params and model the constructor expects.
      */
     public function register(): void
     {

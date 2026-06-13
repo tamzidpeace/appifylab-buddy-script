@@ -8,8 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * The authenticated user's own shape — public fields plus email, returned only by the
- * auth endpoints (register / login / GET /user).
+ * The authenticated user's own shape: public fields plus email.
  *
  * @property-read int $id
  * @property-read string $first_name

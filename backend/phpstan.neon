@@ -6,7 +6,7 @@ parameters:
     paths:
         - app
     ignoreErrors:
-        # BaseRepository is a generic reusable base (st-inventory-pos pattern): its
+        # BaseRepository is a generic reusable base: its
         # find/all/paginate call the models' `filter` scope (App\Models\Concerns\Filterable).
         # Over the bounded template TModel the scope macro can't be resolved statically,
         # though every concrete model provides it.

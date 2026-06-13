@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
 
     private const SHOWCASE_IMAGE_POSTS = 24;
 
-    /** @var list<string> Template avatars served by the SPA (PLAN.md §6 avatar provenance). */
+    /** @var list<string> Template avatars served by the SPA. */
     private const AVATARS = [
         '/assets/images/people1.png',
         '/assets/images/people2.png',
@@ -43,11 +43,8 @@ class DatabaseSeeder extends Seeder
     ];
 
     /**
-     * Demo-scale dataset proving the read path (PLAN.md §10): ~10k posts with comments,
-     * replies and likes — all via chunked bulk inserts that bypass the write-time counter
-     * increments, so the final step reconciles counters through the same command the
-     * scheduler runs nightly (doubles as on-camera proof that path works). A handful of
-     * the newest posts then get a real image via Media Library.
+     * Seed ~10k posts with comments, replies and likes via chunked bulk inserts, then
+     * reconcile the denormalized counters and attach images to the newest posts.
      */
     public function run(): void
     {
@@ -63,7 +60,7 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Two known demo accounts + 58 fakes, all "password", template avatars round-robin.
+     * Two fixed accounts plus 58 fakes, all with password "password" and round-robin avatars.
      *
      * @return list<int>
      */
@@ -93,9 +90,7 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * ~10k posts in chunked bulk inserts (never 10k create() calls), ~10% private,
-     * created_at spread over the last 180 days. Images are attached separately via Media
-     * Library in seedShowcaseImages().
+     * Bulk-insert ~10k posts in chunks, ~10% private, with created_at spread over the last 180 days.
      *
      * @param  list<int>  $userIds
      * @return list<int>
@@ -132,8 +127,7 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Top-level comments on a random ~15% of posts (1-3 each), then 1-2 replies under
-     * ~35% of those — replies always reference a top-level parent of the same post.
+     * Add top-level comments to a sample of posts, then replies under some of those comments.
      *
      * @param  list<int>  $userIds
      * @param  list<int>  $postIds
@@ -205,8 +199,7 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Random (user, target) like pairs bulk-inserted with insertOrIgnore — duplicate
-     * pairs hit the unique index and are dropped, exactly like the runtime toggle path.
+     * Bulk-insert random like pairs with insertOrIgnore so duplicates are dropped by the unique index.
      *
      * @param  list<int>  $userIds
      * @param  list<int>  $postIds
@@ -242,11 +235,7 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Attach a bundled template image to the newest posts through the same Media Library
-     * `image` collection user uploads use (stored on MinIO, conversions on Horizon), so
-     * the top of the feed shows real images in the demo. preservingOriginal keeps the
-     * bundled asset files intact. Kept small so `migrate:fresh --seed` stays fast — raise
-     * SHOWCASE_IMAGE_POSTS for wider coverage.
+     * Attach a bundled image to the newest posts via the Media Library `image` collection.
      */
     private function seedShowcaseImages(): void
     {

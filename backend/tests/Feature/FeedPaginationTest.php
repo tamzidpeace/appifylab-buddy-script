@@ -5,9 +5,7 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 
 /**
- * Regression-tests the UNION ALL arm predicates (PLAN.md §6): the author's public posts
- * must not duplicate across arms, ties on created_at must break on id, and walking the
- * cursor must produce no duplicates or gaps.
+ * Checks the feed has no duplicates across arms, breaks created_at ties on id, and pages cleanly.
  */
 it('paginates the feed newest-first with no duplicates or gaps across pages', function () {
     $me = User::factory()->create();

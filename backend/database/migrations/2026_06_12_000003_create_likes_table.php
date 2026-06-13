@@ -8,10 +8,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Polymorphic likes (post | comment, via the enforced morph map). The unique index
-     * blocks double-likes at the DB level and — user_id leading — also serves the batched
-     * liked_by_me lookup; the target index serves "who liked" with newest-first keyset
-     * pagination baked in (PLAN.md §6).
+     * Polymorphic likes (post or comment) with a unique index blocking double-likes and a target index for "who liked".
      */
     public function up(): void
     {

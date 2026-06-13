@@ -14,8 +14,7 @@ final class StorePostController
     public function __construct(private readonly PostService $postService) {}
 
     /**
-     * Create a post (multipart when an image rides along) and return it
-     * contract-shaped with empty like state.
+     * Create a post (multipart when an image is attached) and return it with empty like state.
      */
     public function __invoke(StorePostRequest $request): JsonResponse
     {

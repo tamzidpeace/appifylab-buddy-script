@@ -15,8 +15,7 @@ final class StoreCommentRequest extends FormRequest
     }
 
     /**
-     * parent_id is only shape-checked here; the same-post + top-level-parent rule
-     * lives in the CreateComment action (422 on violation).
+     * parent_id is only shape-checked here; the same-post, top-level-parent rule lives in the service.
      *
      * @return array<string, list<mixed>>
      */

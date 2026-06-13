@@ -47,9 +47,7 @@ class LikeRepository extends BaseRepository implements LikeContract
     }
 
     /**
-     * Two queries total for a whole page (PLAN.md §6): one unique-index lookup for the
-     * viewer's likes, one ROW_NUMBER window over likes_target_idx joined to users for the
-     * newest-first avatar-stack preview. Never per row.
+     * Batch-hydrate liked_by_me + likers_preview onto a page in two queries.
      *
      * @template TModel of Model
      *

@@ -8,7 +8,7 @@ export interface LikersTarget {
   id: number
 }
 
-/** "Who liked" — required for posts, comments, and replies alike. */
+// Modal listing the users who liked a post or comment.
 export function LikersModal({ target, onClose }: { target: LikersTarget; onClose: () => void }) {
   const { data, isPending, isError, hasNextPage, fetchNextPage, isFetchingNextPage } = useLikers(
     target.kind,

@@ -12,9 +12,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
- * Post shape from the frozen contract (PLAN.md §7). Expects author + media loaded and
- * liked_by_me / likers_preview attached by AttachLikeState (or set explicitly on
- * create) — strict mode throws loudly if a code path forgets.
+ * Post shape; expects author, media, and like state loaded before serializing.
  *
  * @property-read int $id
  * @property-read User $author

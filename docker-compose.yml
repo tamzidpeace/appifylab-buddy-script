@@ -18,7 +18,7 @@ x-laravel-env: &laravel-env
   CACHE_STORE: redis
   QUEUE_CONNECTION: redis
   FILESYSTEM_DISK: s3
-  # MinIO URL split: PHP-in-Docker endpoint vs browser-facing URL (see PLAN.md §3)
+  # MinIO URL split: PHP-in-Docker endpoint vs browser-facing URL
   AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minio}
   AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-minio12345}
   AWS_DEFAULT_REGION: us-east-1

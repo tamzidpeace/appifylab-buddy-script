@@ -14,8 +14,7 @@ final class ShowPostController
     public function __construct(private readonly FeedService $feedService) {}
 
     /**
-     * Policy-gated show — another user's private post 404s (existence is never
-     * confirmed), per the contract.
+     * Policy-gated show; another user's private post 404s without confirming it exists.
      */
     public function __invoke(Request $request, Post $post): PostResource
     {

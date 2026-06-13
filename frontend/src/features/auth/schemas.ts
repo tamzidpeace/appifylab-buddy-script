@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-/** Single source of truth for form shapes — types derive via z.infer, never hand-written. */
+// Form validation schemas; value types derive via z.infer below.
 
 export const LoginSchema = z.object({
   email: z.string().trim().min(1, 'Email is required.').email('Enter a valid email address.'),

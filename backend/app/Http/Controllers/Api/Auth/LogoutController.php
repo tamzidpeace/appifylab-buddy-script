@@ -4,18 +4,20 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Auth;
 
+use App\Services\AuthService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Auth;
 
 final class LogoutController
 {
+    public function __construct(private readonly AuthService $authService) {}
+
     /**
-     * Kill the session and rotate the CSRF token; 204 per the contract.
+     * Kill the session and rotate the CSRF token; returns 204.
      */
     public function __invoke(Request $request): Response
     {
-        Auth::guard('web')->logout();
+        $this->authService->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

@@ -12,11 +12,7 @@ import type {
   Visibility,
 } from '@/api/types'
 
-/**
- * In-memory mock of the frozen contract. Seeded fresh on every page load (the session user id
- * survives reloads via localStorage so the auth flow feels real). Replaced by the Axios client
- * at M3 — both implement ApiClient, so the swap is compile-checked.
- */
+// In-memory mock of the API. Seeded fresh on every load; the session user id survives reloads via localStorage.
 
 const LATENCY_MS = 250
 const PAGE_SIZE = 10

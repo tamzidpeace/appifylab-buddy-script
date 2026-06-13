@@ -24,9 +24,7 @@ class CommentService
     ) {}
 
     /**
-     * One comment page: the repository returns top-level comments (newest-first) with
-     * replies nested (oldest-first); like state is hydrated over parents + replies
-     * together in one batch.
+     * One comment page with replies nested and like state hydrated over parents and replies.
      *
      * @return array{comments: Collection<int, Comment>, next_cursor: string|null}
      */
@@ -49,9 +47,7 @@ class CommentService
     }
 
     /**
-     * One reply level max: parent_id must reference a top-level comment of the same post,
-     * 422 otherwise (PLAN.md §6). comment_count counts replies too and is incremented in
-     * the same transaction.
+     * Create a comment or one-level reply and bump the post's comment_count in the same transaction.
      */
     public function create(User $user, Post $post, CreateCommentData $data): Comment
     {

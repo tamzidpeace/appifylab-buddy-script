@@ -1,7 +1,4 @@
-/**
- * Stories strip — decorative, straight from the template (no story feature in the spec).
- * Desktop: rectangular cards (Your Story + people). Mobile: circular avatar row, scrollable.
- */
+// Decorative stories strip. Desktop: rectangular cards. Mobile: scrollable circular avatar row.
 
 const PEOPLE = [
   { img: '/assets/images/card_ppl2.png', mobile: '/assets/images/mobile_story_img1.png', name: 'Ryan Roslansky' },

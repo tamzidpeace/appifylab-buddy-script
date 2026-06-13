@@ -31,7 +31,7 @@ function useLogout() {
   }
 }
 
-/** Profile dropdown rows (template "_top_inner_dropdown" look): icon circle, label, chevron. */
+// A profile dropdown row: icon circle, label, chevron.
 function DropdownRow({
   icon,
   label,
@@ -64,11 +64,7 @@ function DropdownRow({
   return <span className="flex w-full items-center gap-3 px-4 py-2.5">{inner}</span>
 }
 
-/**
- * Template header rebuild (feed.html "Desktop Menu"): fixed bar — logo, wide search pill,
- * icon nav (home active + underline, friends, bell "6", chat "2"), profile dropdown.
- * Below lg the header collapses to logo + search (mobile screenshot); MobileNav takes over.
- */
+// Fixed desktop header: logo, search pill, icon nav, and profile dropdown. Collapses to logo + search below lg, where MobileNav takes over.
 export function Navbar() {
   const user = useAuthedUser()
   const onLogout = useLogout()
@@ -160,11 +156,7 @@ export function Navbar() {
   )
 }
 
-/**
- * Mobile fixed bottom nav (mobile screenshots): home active, friends, bell "6", chat "2",
- * hamburger. The hamburger opens a small sheet with the profile row + Log Out so signing
- * out stays reachable on phones.
- */
+// Fixed bottom nav for mobile. The hamburger opens a sheet with the profile row and Log Out.
 export function MobileNav() {
   const user = useAuthedUser()
   const onLogout = useLogout()
