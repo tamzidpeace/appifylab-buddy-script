@@ -1,8 +1,8 @@
 # Architecture
 
 How this social feed is built to stay fast under read-heavy load, and the staged path from a
-single Postgres node to "millions of reads." Sections 1–9 describe **what is implemented today**;
-section 10 is the **forward-looking roadmap** with the trigger that justifies each step.
+single Postgres node to "millions of reads." Sections 1–8 describe **what is implemented today**;
+section 9 is the **forward-looking roadmap**, with the trigger that justifies each step.
 
 ---
 
@@ -18,7 +18,7 @@ decision here, because it removes the hardest scaling problem in social apps:
 - **The feed is viewer-agnostic.** The list of posts on page 1 does not depend on who is asking
   (modulo the cheap "my own private posts" arm). Per-viewer state (`liked_by_me`) is layered on
   *after* the shared query, which is what makes the timeline **cacheable once for all readers**
-  (§10.2).
+  (§9.2).
 
 Everything below follows from this: the read path is a time-ordered scan of one table with the
 right indexes, and scaling it is the well-understood problem of scaling time-ordered reads.
@@ -54,7 +54,7 @@ browser ──┬─ /api, /sanctum ─→ nginx :8080 ─→ PHP-FPM (Laravel) 
 **MinIO two-endpoint split:** `AWS_ENDPOINT=http://minio:9000` is what PHP-in-Docker uses;
 `AWS_URL=http://localhost:9000/<bucket>` is what gets embedded in API responses for the browser
 (the `minio` hostname doesn't resolve outside the compose network). Same split maps cleanly to
-"internal S3 endpoint + public CDN URL" in production (§10.4).
+"internal S3 endpoint + public CDN URL" in production (§9.4).
 
 ---
 
@@ -70,8 +70,7 @@ Route → single-action Controller (__invoke) → FormRequest (validate) → DTO
 
 - **Contracts + Repositories.** Every DB operation lives behind a `*Contract` interface implemented
   by a repository extending a generic `BaseRepository<TModel>`. Services depend on the contract, not
-  Eloquent, so the data layer is swappable and unit-testable. (This layer was adopted deliberately to
-  match the owner's main codebase;)
+  Eloquent, so the data layer is swappable and unit-testable.
 - **Services hold logic and own transactions** — `LikeService::toggle`, `CommentService::create`,
   `PostService::delete`. Controllers are thin.
 - **DTOs** (`app/Data/*`) cross the FormRequest→Service boundary as readonly value objects.
@@ -145,7 +144,7 @@ arm, and it is pure index.
   tuples) — no index churn per like.
 - **`liked_by_me` is one batched query per page** (`WHERE likeable_id IN (...) AND user_id = :me`,
   served by `likes_unique_idx`), hydrated *onto* the shared timeline. No N+1, and the timeline rows
-  themselves stay viewer-agnostic → cacheable (§10.2).
+  themselves stay viewer-agnostic → cacheable (§9.2).
 - **`likers_preview`** (the avatar stack) is one windowed query per page (`ROW_NUMBER() … PARTITION
   BY likeable_id`), not one per post.
 - **Eager loading everywhere** (`author`, `media`) — no lazy N+1; `Model::shouldBeStrict()` makes a
@@ -194,7 +193,7 @@ Images go through **Spatie Media Library**, not the app filesystem:
   request path. GIFs skip the conversion so animation is preserved.
 - The resource serves `getAvailableUrl(['display'])`: the optimized conversion once ready, the
   original as a fallback while the job is still queued — so an image is never broken in the UI.
-- Browser-facing URLs use `AWS_URL` (§2), which maps directly to a CDN origin in production (§10.4).
+- Browser-facing URLs use `AWS_URL` (§2), which maps directly to a CDN origin in production (§9.4).
 
 ---
 
@@ -286,18 +285,39 @@ No search today. Postgres FTS + `pg_trgm` covers it initially without new infras
 a dedicated engine (Meilisearch/Typesense/Elasticsearch) via Laravel Scout when ranking/typo-tolerance
 matter. Indexing rides the existing Horizon queue.
 
+### 9.9 Real-time updates — *trigger: users expect new posts, likes, and comments without a refresh*
+Today the UI is pull-based: a user's own actions patch the local TanStack Query cache optimistically,
+but another user's new post/like/comment only shows on the next refetch. To go live, broadcast domain
+events (`PostCreated`, `PostLiked`, `CommentCreated`) from the services over WebSockets — **Laravel
+Reverb** (first-party) or Pusher/Soketi — with **Laravel Echo** on the client. Incoming events feed
+the *same* cache-patch helpers the optimistic path already uses (`patchPost`, `patchCommentTree`), so
+the rendering layer doesn't change.
+
+Channel design follows the same no-fan-out logic as the feed (§1):
+- **Per-post activity** (likes, comments) → a private `post.{id}` channel a client subscribes to only
+  while that thread is open. Traffic is bounded by the concurrent viewers of one post, and Sanctum
+  authorizes the channel against the post's visibility.
+- **The global feed** is the hard case — pushing every new public post to every connected client is a
+  fan-out on the socket. Instead push a lightweight "N new posts" signal and let the client refetch
+  the head on demand (the Twitter "show new posts" pill): the socket carries a cheap invalidation, not
+  the payload.
+
+Broadcasts dispatch through the queue (Horizon) so the request path stays fast, and the WebSocket tier
+scales horizontally behind a load balancer with Redis as the pub/sub backplane.
+
 ---
 
 ## 10. Conscious trade-offs
 
-- **Contract + Repository + Service layer adopted.** The original plan considered this indirection
-  unjustified for a 4-model app; it was added deliberately to match the owner's `st-inventory-pos`
-  conventions and keep the data layer behind testable contracts. The cost is more files; the benefit
-  is consistency with the main codebase and a swappable data layer.
-- **Polymorphic likes** over typed tables — kept for idiomatic simplicity now, with the
-  split documented as the scale path.
-- **Replies in full** (1 level) — bounded and simple for the demo; pagination is.
-- **Full-scan reconciliation** — correct and trivial at demo scale; the chunked variant is.
+- **Contract + Repository + Service layering.** Heavier than a four-model app strictly needs, but it
+  keeps every DB call behind a testable contract and the business logic in services rather than
+  controllers. The cost is more files; the benefit is thin controllers and a data layer you can mock
+  or swap without touching callers.
+- **Polymorphic likes** over typed tables — kept for idiomatic simplicity now, with the typed-table
+  split documented as the scale path (§9.7).
+- **Replies in full** (1 level) — bounded and simple now; reply pagination is the documented scale path (§9.6).
+- **Full-scan reconciliation** — correct and trivial at demo scale; the chunked, keyset-ranged variant
+  is the scale path (§9.5).
 - **Larastan level 6** added in dev (the source project has no static analysis) — cheap type-drift
   insurance.
 
