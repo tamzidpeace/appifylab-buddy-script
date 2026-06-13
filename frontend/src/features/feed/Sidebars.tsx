@@ -11,11 +11,7 @@ import {
   SettingsIcon,
 } from '@/features/feed/icons'
 
-/**
- * Left/right sidebars, rebuilt 1:1 from the template (feed.html lines 655-825 and
- * 1560-1750). Everything here is decorative shell — the spec's features live in the
- * middle column — so links/buttons are non-interactive placeholders.
- */
+// Left/right sidebars. Decorative shell only; links and buttons are non-interactive placeholders.
 
 function SideCard({
   title,

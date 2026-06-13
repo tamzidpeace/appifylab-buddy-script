@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes } from 'react'
 import { FieldError } from '@/components/FieldError'
 
-/** Template field look: label above, 48px input, 6px radius, #E8E8E8 border. */
+// Labeled text input with inline error display.
 export function TextField({
   label,
   error,

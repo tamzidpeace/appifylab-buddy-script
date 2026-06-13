@@ -83,7 +83,7 @@ export function useFeed() {
   });
 }
 
-/** Lazy: only fetches when the comment section is expanded . */
+// Only fetches when the comment section is expanded.
 export function useComments(postId: number, enabled: boolean) {
   return useInfiniteQuery({
     queryKey: commentsKey(postId),
@@ -94,7 +94,7 @@ export function useComments(postId: number, enabled: boolean) {
   });
 }
 
-/** Lazy: only fetches when the likers modal opens. */
+// Only fetches when the likers modal opens.
 export function useLikers(kind: "post" | "comment", id: number) {
   return useInfiniteQuery({
     queryKey: likersKey(kind, id),

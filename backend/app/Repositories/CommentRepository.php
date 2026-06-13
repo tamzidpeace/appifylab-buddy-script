@@ -30,8 +30,7 @@ class CommentRepository extends BaseRepository implements CommentContract
     }
 
     /**
-     * Top-level comments keyset-paginated newest-first; replies fetched in one batched
-     * query and nested in full, oldest-first under their parent.
+     * Top-level comments keyset-paginated newest-first, with replies nested oldest-first.
      *
      * @return array{comments: Collection<int, Comment>, next_cursor: string|null}
      */

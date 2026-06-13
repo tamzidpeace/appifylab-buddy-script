@@ -18,8 +18,7 @@ class FeedService
     ) {}
 
     /**
-     * One feed page for the viewer: the repository builds the keyset UNION ALL page, then
-     * like state (liked_by_me + likers_preview) is batch-hydrated over it.
+     * One feed page for the viewer with like state batch-hydrated over it.
      *
      * @return array{posts: Collection<int, Post>, next_cursor: string|null}
      */

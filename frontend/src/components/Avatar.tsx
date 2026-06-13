@@ -6,7 +6,7 @@ const SIZES = {
   lg: "size-12 text-base",
 } as const;
 
-/** Template avatar image when present; initials fallback for fresh registrations . */
+// Avatar image when present; initials fallback otherwise.
 export function Avatar({
   user,
   size = "md",

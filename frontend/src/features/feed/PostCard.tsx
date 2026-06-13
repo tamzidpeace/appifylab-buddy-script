@@ -193,5 +193,5 @@ function PostCardInner({ post }: { post: Post }) {
   );
 }
 
-/** Memoized: an optimistic like re-renders one card, not the whole list . */
+// Memoized so a like re-renders one card, not the whole list.
 export const PostCard = memo(PostCardInner);

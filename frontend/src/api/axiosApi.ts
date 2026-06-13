@@ -12,16 +12,7 @@ import type {
   User,
 } from '@/api/types'
 
-/**
- * Axios implementation of ApiClient against the Laravel API (PLAN.md M3) — identical shapes
- * to mockApi, so swapping it in at ./api.ts is compile-checked. Sanctum SPA cookie mode:
- * `withCredentials` carries the session cookie, the XSRF-TOKEN cookie is primed once via
- * /sanctum/csrf-cookie and echoed as X-XSRF-TOKEN on every mutating request, and the response
- * interceptor collapses Laravel's { message, errors } envelope into the ApiError the UI already
- * handles (status 0 = transport failure, no response). VITE_API_URL is the API origin in
- * cross-origin dev (:5173 → :8080) and unset in the same-origin demo build, where the relative
- * '/api' base resolves against :8080.
- */
+
 const API_ORIGIN = import.meta.env.VITE_API_URL ?? ''
 
 const http: AxiosInstance = axios.create({
@@ -31,10 +22,7 @@ const http: AxiosInstance = axios.create({
   headers: { Accept: 'application/json' },
 })
 
-/**
- * Prime the CSRF cookie once per page load; a failed attempt clears the memo so the next
- * mutating request retries instead of awaiting a permanently rejected promise.
- */
+// Prime the CSRF cookie once per page load; clear the memo on failure so the next request retries.
 let csrfReady: Promise<void> | null = null
 function ensureCsrf(): Promise<void> {
   if (csrfReady === null) {

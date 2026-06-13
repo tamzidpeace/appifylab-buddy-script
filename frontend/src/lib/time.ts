@@ -1,4 +1,4 @@
-/** "5 minute ago"-style labels matching the template's post meta copy. */
+// Relative "5 minutes ago"-style time labels.
 export function timeAgo(iso: string): string {
   const seconds = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000))
   if (seconds < 60) return 'just now'

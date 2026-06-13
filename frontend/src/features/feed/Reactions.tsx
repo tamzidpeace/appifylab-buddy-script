@@ -1,11 +1,7 @@
 import type { User } from '@/api/types'
 import { ThumbIcon } from '@/features/feed/icons'
 
-/**
- * Post reaction summary — the template's overlapping liker-avatar stack + a primary "N"
- * count circle (feed.html `_feed_inner_timeline_total_reacts_image`). Clickable: opens the
- * full "who liked" modal. Falls back to a reaction-icon badge when no avatar preview exists.
- */
+// Overlapping liker-avatar stack with a count circle. Clicking opens the likers modal; falls back to an icon badge when no preview exists.
 export function ReactionStack({
   count,
   likers = [],
@@ -53,10 +49,7 @@ export function ReactionStack({
   )
 }
 
-/**
- * Comment reaction badge — the floating like pill with a count, anchored to the
- * bottom-right of the comment bubble (feed.html `_total_reactions`).
- */
+// Floating like pill with a count, anchored to the bottom-right of the comment bubble.
 export function CommentReactionBadge({ count, onClick }: { count: number; onClick: () => void }) {
   if (count <= 0) return null
   return (

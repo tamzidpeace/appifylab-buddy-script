@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/** IntersectionObserver sentinel for infinite scroll — no scroll listeners . */
+// IntersectionObserver sentinel for infinite scroll.
 export function useInView(onVisible: () => void, enabled: boolean) {
   const ref = useRef<HTMLDivElement | null>(null);
   const callbackRef = useRef(onVisible);

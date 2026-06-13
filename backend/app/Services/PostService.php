@@ -22,10 +22,7 @@ class PostService
     ) {}
 
     /**
-     * Create the post, then attach the optional image to its Media Library collection
-     * (stored on MinIO/s3; the queued "display" conversion resizes + optimizes it). The
-     * returned model is contract-shaped with empty like state and its media loaded so the
-     * resource resolves image_url without a lazy query.
+     * Create the post, attach the optional image, and return it with media loaded and empty like state.
      */
     public function create(User $user, CreatePostData $data): Post
     {
@@ -53,10 +50,7 @@ class PostService
     }
 
     /**
-     * Polymorphic likes carry no FK , so the post's likes and its comments'
-     * likes are removed in the same transaction as the post; comments cascade via their
-     * post_id FK, and Media Library purges the image + conversions from disk on model
-     * deletion (InteractsWithMedia), so no manual file cleanup is needed.
+     * Delete the post with its likes and its comments' likes in one transaction; comments cascade and media is purged on deletion.
      */
     public function delete(Post $post): void
     {

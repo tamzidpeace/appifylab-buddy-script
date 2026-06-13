@@ -7,6 +7,8 @@ namespace App\Services;
 use App\Contracts\UserContract;
 use App\Data\RegisterData;
 use App\Models\User;
+use Illuminate\Contracts\Auth\StatefulGuard;
+use Illuminate\Support\Facades\Auth;
 use RuntimeException;
 
 class AuthService
@@ -14,9 +16,7 @@ class AuthService
     public function __construct(protected UserContract $userRepository) {}
 
     /**
-     * Create the account; the email arrives pre-normalized (lowercased) from the
-     * FormRequest and the password is hashed by the model's "hashed" cast. The refresh
-     * pulls DB defaults (avatar_path, timestamps) so strict mode never trips downstream.
+     * Create the account and return the refreshed user.
      */
     public function register(RegisterData $data): User
     {
@@ -32,5 +32,45 @@ class AuthService
         }
 
         return $user->refresh();
+    }
+
+    /**
+     * Attempt a session login; returns the user on success, null on bad credentials.
+     *
+     * @param  array<string, string>  $credentials
+     */
+    public function attempt(array $credentials): ?User
+    {
+        if (! $this->guard()->attempt($credentials)) {
+            return null;
+        }
+
+        $user = $this->guard()->user();
+
+        return $user instanceof User ? $user : null;
+    }
+
+    /**
+     * Log the given user into the session.
+     */
+    public function login(User $user): void
+    {
+        $this->guard()->login($user);
+    }
+
+    /**
+     * Log the current user out of the session.
+     */
+    public function logout(): void
+    {
+        $this->guard()->logout();
+    }
+
+    private function guard(): StatefulGuard
+    {
+        /** @var StatefulGuard $guard */
+        $guard = Auth::guard('web');
+
+        return $guard;
     }
 }

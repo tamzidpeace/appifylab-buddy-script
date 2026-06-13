@@ -18,11 +18,6 @@ interface AuthStore {
   logout: () => Promise<void>
 }
 
-/**
- * Client/global auth state in Zustand (server state stays in TanStack Query). The store lives
- * outside React, so its actions are stable references and `set()` is always safe — no provider,
- * no "setState after unmount" guard. `bootstrap()` runs once from main.tsx on app load.
- */
 export const useAuthStore = create<AuthStore>((set) => ({
   status: 'loading',
   user: null,
@@ -49,11 +44,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
   },
 }))
 
-/**
- * Compatible facade over the store: returns the discriminated `state` plus the actions, so
- * existing consumers (guards, pages, Navbar) don't change. Actions are stable references;
- * only `status` and `user` are subscribed.
- */
+// Facade over the store: returns the discriminated `state` plus the actions.
 export function useAuth(): {
   state: AuthState
   login: (payload: LoginPayload) => Promise<void>

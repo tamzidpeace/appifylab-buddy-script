@@ -84,10 +84,7 @@ function CommentBox({
   );
 }
 
-/**
- * Memoized: patchCommentTree keeps untouched nodes' identity, so liking one comment
- * re-renders only that node — not every comment in the tree .
- */
+// Memoized so liking one comment re-renders only that node, not the whole tree.
 const CommentItem = memo(function CommentItemInner({
   postId,
   comment,

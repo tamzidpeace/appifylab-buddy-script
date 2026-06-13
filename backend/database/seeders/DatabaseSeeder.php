@@ -43,11 +43,8 @@ class DatabaseSeeder extends Seeder
     ];
 
     /**
-     * Demo-scale dataset proving the read path : ~10k posts with comments,
-     * replies and likes — all via chunked bulk inserts that bypass the write-time counter
-     * increments, so the final step reconciles counters through the same command the
-     * scheduler runs nightly (doubles as on-camera proof that path works). A handful of
-     * the newest posts then get a real image via Media Library.
+     * Seed ~10k posts with comments, replies and likes via chunked bulk inserts, then
+     * reconcile the denormalized counters and attach images to the newest posts.
      */
     public function run(): void
     {
@@ -63,7 +60,7 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Two known demo accounts + 58 fakes, all "password", template avatars round-robin.
+     * Two fixed accounts plus 58 fakes, all with password "password" and round-robin avatars.
      *
      * @return list<int>
      */
@@ -84,18 +81,16 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::factory(58)
-            ->sequence(fn($sequence) => ['avatar_path' => self::AVATARS[$sequence->index % count(self::AVATARS)]])
+            ->sequence(fn ($sequence) => ['avatar_path' => self::AVATARS[$sequence->index % count(self::AVATARS)]])
             ->create();
 
         $this->command->info('Users seeded (alice@example.com / bob@example.com, password: "password").');
 
-        return User::query()->pluck('id')->map(fn($id) => (int) $id)->all();
+        return User::query()->pluck('id')->map(fn ($id) => (int) $id)->all();
     }
 
     /**
-     * ~10k posts in chunked bulk inserts (never 10k create() calls), ~10% private,
-     * created_at spread over the last 180 days. Images are attached separately via Media
-     * Library in seedShowcaseImages().
+     * Bulk-insert ~10k posts in chunks, ~10% private, with created_at spread over the last 180 days.
      *
      * @param  list<int>  $userIds
      * @return list<int>
@@ -126,14 +121,13 @@ class DatabaseSeeder extends Seeder
             DB::table('posts')->insert($rows);
         }
 
-        $this->command->info(number_format(self::POSTS) . ' posts seeded.');
+        $this->command->info(number_format(self::POSTS).' posts seeded.');
 
-        return DB::table('posts')->pluck('id')->map(fn($id) => (int) $id)->all();
+        return DB::table('posts')->pluck('id')->map(fn ($id) => (int) $id)->all();
     }
 
     /**
-     * Top-level comments on a random ~15% of posts (1-3 each), then 1-2 replies under
-     * ~35% of those — replies always reference a top-level parent of the same post.
+     * Add top-level comments to a sample of posts, then replies under some of those comments.
      *
      * @param  list<int>  $userIds
      * @param  list<int>  $postIds
@@ -199,14 +193,13 @@ class DatabaseSeeder extends Seeder
             DB::table('comments')->insert($chunk);
         }
 
-        $this->command->info(number_format(count($topLevel)) . ' comments + ' . number_format(count($replies)) . ' replies seeded.');
+        $this->command->info(number_format(count($topLevel)).' comments + '.number_format(count($replies)).' replies seeded.');
 
-        return DB::table('comments')->pluck('id')->map(fn($id) => (int) $id)->all();
+        return DB::table('comments')->pluck('id')->map(fn ($id) => (int) $id)->all();
     }
 
     /**
-     * Random (user, target) like pairs bulk-inserted with insertOrIgnore — duplicate
-     * pairs hit the unique index and are dropped, exactly like the runtime toggle path.
+     * Bulk-insert random like pairs with insertOrIgnore so duplicates are dropped by the unique index.
      *
      * @param  list<int>  $userIds
      * @param  list<int>  $postIds
@@ -238,15 +231,11 @@ class DatabaseSeeder extends Seeder
             DB::table('likes')->insertOrIgnore($chunk);
         }
 
-        $this->command->info('Likes seeded (' . number_format(count($pairs)) . ' pairs before dedupe).');
+        $this->command->info('Likes seeded ('.number_format(count($pairs)).' pairs before dedupe).');
     }
 
     /**
-     * Attach a bundled template image to the newest posts through the same Media Library
-     * `image` collection user uploads use (stored on MinIO, conversions on Horizon), so
-     * the top of the feed shows real images in the demo. preservingOriginal keeps the
-     * bundled asset files intact. Kept small so `migrate:fresh --seed` stays fast — raise
-     * SHOWCASE_IMAGE_POSTS for wider coverage.
+     * Attach a bundled image to the newest posts via the Media Library `image` collection.
      */
     private function seedShowcaseImages(): void
     {
@@ -260,16 +249,16 @@ class DatabaseSeeder extends Seeder
 
         $attached = 0;
         foreach ($posts as $index => $post) {
-            $asset = __DIR__ . '/assets/' . $assets[$index % count($assets)];
+            $asset = __DIR__.'/assets/'.$assets[$index % count($assets)];
             try {
                 $post->addMedia($asset)->preservingOriginal()->toMediaCollection('image');
                 $attached++;
             } catch (Throwable $e) {
-                $this->command->warn('Object storage unreachable (' . $e->getMessage() . ') — skipping showcase images.');
+                $this->command->warn('Object storage unreachable ('.$e->getMessage().') — skipping showcase images.');
                 break;
             }
         }
 
-        $this->command->info($attached . ' posts given a showcase image (Media Library → MinIO).');
+        $this->command->info($attached.' posts given a showcase image (Media Library → MinIO).');
     }
 }

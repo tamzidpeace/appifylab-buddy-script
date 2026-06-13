@@ -21,11 +21,7 @@ class LikeService
     ) {}
 
     /**
-     * Race-safe, Postgres-correct toggle : add = INSERT ... ON CONFLICT DO
-     * NOTHING, remove = plain DELETE, and the denormalized counter moves only when the
-     * affected-rows count is exactly 1 — the insert/delete is the serialization point, so
-     * repeat or concurrent calls can never double-count. The whole toggle is one
-     * transaction; the matching post/comment repository owns the counter column.
+     * Toggle a like and adjust the counter only when a row was actually inserted or deleted, in one transaction.
      *
      * @return array{liked: bool, like_count: int}
      */

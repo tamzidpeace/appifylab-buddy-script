@@ -14,8 +14,7 @@ final class ListPostsController
     public function __construct(private readonly FeedService $feedService) {}
 
     /**
-     * The feed: public posts + the viewer's own private posts, newest first,
-     * cursor-paginated ({data, next_cursor} per the contract).
+     * The feed: public posts plus the viewer's own private posts, newest first, cursor-paginated.
      */
     public function __invoke(Request $request): JsonResponse
     {

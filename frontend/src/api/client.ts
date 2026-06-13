@@ -10,10 +10,7 @@ import type {
   User,
 } from '@/api/types'
 
-/**
- * The single seam between UI and data source. mockApi (M1) and the Axios client (M3)
- * both implement this — any shape drift between them is a compile error.
- */
+// The single seam between UI and data source. Both mockApi and the Axios client implement this.
 export interface ApiClient {
   register(payload: RegisterPayload): Promise<AuthUser>
   login(payload: LoginPayload): Promise<AuthUser>

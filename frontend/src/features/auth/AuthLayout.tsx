@@ -1,11 +1,6 @@
 import type { ReactNode } from 'react'
 
-/**
- * Tailwind rebuild of the template's auth frame (login.html / registration.html):
- * decorative corner shapes, big illustration, and a white content card. On lg+ the
- * illustration sits left (8/12) and the card right (4/12); below lg they stack with the
- * illustration on top — exactly the template's col-md-12 behaviour.
- */
+// Auth frame: decorative corner shapes, illustration, and a content card. Illustration and card sit side by side on lg+, stacked below.
 export function AuthLayout({
   illustration,
   children,
@@ -33,7 +28,7 @@ export function AuthLayout({
   )
 }
 
-/** Centered logo + subtitle + title — the template card header. */
+// Centered logo, subtitle, and title for the auth card.
 export function AuthCardHeader({ subtitle, title }: { subtitle: string; title: string }) {
   return (
     <div className="mb-10">
@@ -57,7 +52,7 @@ export function GoogleButton({ label }: { label: string }) {
   )
 }
 
-/** "Or" divider with flanking rules (template `_social_login_content_bottom_txt`). */
+// "Or" divider with flanking rules.
 export function OrDivider() {
   return (
     <div className="my-8 flex items-center gap-4">

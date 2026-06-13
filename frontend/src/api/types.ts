@@ -1,8 +1,4 @@
-/**
- * Frozen API contract . The Laravel API and the mock return EXACTLY these shapes;
- * both implementations satisfy the ApiClient interface in ./client.ts, so swapping mock → real
- * at integration time is a compile-checked change.
- */
+// Shared API types. Both the real API and the mock return these shapes.
 
 export type Visibility = "public" | "private";
 

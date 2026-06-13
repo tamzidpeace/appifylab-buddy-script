@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 final class CurrentUserController
 {
     /**
-     * The session's user — the SPA's boot probe (401 when there is no session).
+     * Return the session's user; 401 when there is no session.
      */
     public function __invoke(Request $request): AuthUserResource
     {

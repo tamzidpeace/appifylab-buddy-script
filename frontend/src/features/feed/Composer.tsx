@@ -19,12 +19,7 @@ import {
   VideoIcon,
 } from '@/features/feed/icons'
 
-/**
- * Template composer ("_feed_inner_text_area"): borderless "Write something …" row with a
- * pencil glyph, then an inset toolbar — Photo/Video/Event/Article left (labels hide on
- * small screens, icon-only like the mobile screenshot), blue plane "Post" button right.
- * Only Photo is functional; the Public/Private control is ours (required feature).
- */
+// Post composer with a text area, a Photo/Video/Event/Article toolbar, and a visibility control. Only Photo is functional.
 export function Composer() {
   const user = useAuthedUser()
   const createPost = useCreatePost()

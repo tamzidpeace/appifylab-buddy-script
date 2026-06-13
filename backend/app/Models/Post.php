@@ -35,10 +35,7 @@ class Post extends Model implements HasMedia
     use Filterable, HasFactory, InteractsWithMedia;
 
     /**
-     * The single image attached to a post (Media Library). Stored on the default
-     * filesystem disk — MinIO/s3 in the running stack, local in tests — so the
-     * browser-facing URL honours the AWS_URL split . Adding a new image
-     * replaces the previous one.
+     * The single image attached to a post, stored on the default disk; a new image replaces the previous one.
      */
     public function registerMediaCollections(): void
     {
@@ -49,9 +46,7 @@ class Post extends Model implements HasMedia
     }
 
     /**
-     * Feed-sized derivative (≤1600px wide), generated on the Horizon queue and losslessly
-     * optimized. Replaces the bespoke resize job; the original is always kept, and
-     * PostResource serves this conversion with an original-URL fallback until it lands.
+     * Queued feed-sized derivative (max 1600px), optimized; the original is always kept.
      */
     public function registerMediaConversions(?Media $media = null): void
     {
